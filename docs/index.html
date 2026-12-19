@@ -5,14 +5,17 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Compare five zero-shot voice cloning models on English, Mandarin, code-switching, and speaking rate. Listen to the same prompt and text across models.">
   <title>EchoBench · Voice Cloning Leaderboard</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
   <header>
     <div class="wrap head">
-      <a href="#overall" class="brand" aria-label="EchoBench leaderboard"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>EchoBench</a>
+      <a href="#overall" class="brand" aria-label="EchoBench leaderboard"><svg class="mark" aria-hidden="true" width="42" height="36" viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round">
+        <path d="M2 15v6M8 10v16M14 3v30M20 10v16M26 14v8"/>
+        <path d="M32 9v18M38 14v8" stroke="var(--voice)"/>
+      </svg>EchoBench</a>
       <nav aria-label="Main">
         <a href="#leaderboard" class="selected">Leaderboard</a>
         <a href="#listen">Listen</a>
@@ -25,10 +28,11 @@
     <section id="leaderboard">
       <div class="intro">
         <div>
+          <div class="edition">ModelVoiceAI <span> / </span> December 2026</div>
           <h1>Voice Cloning Leaderboard</h1>
-          <p>Five zero-shot models tested on the same 5,300 prompts across seven tasks.</p>
+          <p>Five models, seven tasks and 5,300 prompts per model in Mandarin and English.</p>
         </div>
-        <div class="edition">ModelVoiceAI <span>·</span> Dec 2026</div>
+        <div id="audition"></div>
       </div>
       <div class="bar"><div class="tasks" id="tasks" aria-label="Evaluation task"></div></div>
       <div id="results" aria-live="polite">
@@ -55,8 +59,9 @@
           <p>We count substitutions, deletions and insertions across 175,145 reference units per model. Dividing by that total gives the error rate <em>E</em>. At 20% error, the model earns 35 points.</p>
           <code>70 × 2<sup>−E / 0.20</sup></code>
         </article>
-        <article><h3><i class="dot voice"></i>Voice similarity <small>20 pts</small></h3>
-          <p>WavLM-large extracts a speaker embedding from each recording. SIM is the mean cosine similarity between 5,300 pairs of reference and synthesized clips, weighted equally.</p>
+        <article id="voice-similarity"><h3><i class="dot voice"></i>Voice similarity <small>20 pts</small></h3>
+          <p>How closely does the clone match the reference speaker? WavLM-large represents each voice as a vector. We average the cosine similarity (SIM) of all 5,300 pairs. A value closer to 1 means a closer match.</p>
+          <p>A mean similarity of 0.75 earns 15 of 20 points. This metric does not measure pronunciation or naturalness.</p>
           <code>20 × max(0, SIM)</code>
         </article>
         <article><h3><i class="dot pace"></i>Pace matching <small>10 pts</small></h3>

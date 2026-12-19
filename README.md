@@ -8,9 +8,9 @@ We tested five zero-shot voice cloning models on the same 5,300 reference and ta
 
 ## Overall results
 
-All 26,500 synthesized clips count toward the leaderboard. Each model name links to the checkpoint used in this round. Higher values are better in every score column.
+All 26,500 synthesized clips count toward the leaderboard. Each model name links to the checkpoint used in this round. Higher values are better in every score column. **Voice similarity** measures how closely the generated voice matches the reference speaker. A value closer to 1 means a closer match.
 
-| Rank | Model | Total / 100 | Text accuracy | Speaker SIM | Pace / 100 |
+| Rank | Model | Total / 100 | Text accuracy | Voice similarity | Pace matching / 100 |
 | ---: | :---- | ----------: | ------------: | ----------: | ---------: |
 | 1 | [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2/tree/7936080b41163874f38610f46f438e2c0757f9fd) | **87.77** | **98.512%** | 0.7152 | **69.86** |
 | 2 | [Fun-CosyVoice3-0.5B-2512](https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/tree/29e01c4e8d000f4bcd70751be16fa94bf3d85a18) | 86.12 | 97.870% | 0.7075 | 69.47 |
@@ -38,7 +38,7 @@ The last row measures transcription accuracy on the pace task. CosyVoice3 had th
 
 Choose **Test 1** through **Test 5** in any of the seven tasks. Each test starts with the exact reference recording used for synthesis, followed by the five models reading the same target text. The pace tests let you switch between 0.8×, 1.0× and 1.25×. Select **Transcripts** to see the reference text and the five automatic transcripts. Each test links to the reference corpus and its license.
 
-- **Cross-language cloning.** With an English reference and a Mandarin target, FireRedTTS3 had both the highest SIM (0.7154) and the highest character error rate (21.844%). Listen for how each model carries the speaker’s accent into Mandarin. [Compare five readings](https://modelvoiceai.github.io/EchoBench/#listen/en_zh_000526)
+- **Cross-language cloning.** With an English reference and a Mandarin target, FireRedTTS3 had both the highest voice similarity (0.7154) and the highest character error rate (21.844%). Listen for how each model carries the speaker’s accent into Mandarin. [Compare five readings](https://modelvoiceai.github.io/EchoBench/#listen/en_zh_000526)
 - **Code-switching.** Listen for the English word “sampling” in the middle of a Mandarin sentence. [Play the example](https://modelvoiceai.github.io/EchoBench/#listen/zh_mix_000396)
 - **Pace matching.** Hear how each model responds when the same reference is slowed down or sped up. [0.8×](https://modelvoiceai.github.io/EchoBench/#listen/zh_prosody_000076_s080) · [1.0×](https://modelvoiceai.github.io/EchoBench/#listen/zh_prosody_000076_s100) · [1.25×](https://modelvoiceai.github.io/EchoBench/#listen/zh_prosody_000076_s125)
 
@@ -51,7 +51,7 @@ The overall score adds three components at full precision. The tables round each
 | Component | Measurement | Points |
 | :-------- | :---------- | :----- |
 | Text accuracy | Pool substitutions, deletions and insertions over 175,145 target units per model. Divide by the unit count to get the error fraction `E`. Accuracy is `1 − E`. | `70 × 2^(−E / 0.20)` |
-| Voice similarity | Average the cosine similarity of WavLM-large speaker embeddings for each reference and output pair, with equal weight for all 5,300 pairs. | `20 × max(0, SIM)` |
+| Voice similarity | Average the cosine similarity of WavLM-large speaker embeddings for all 5,300 pairs. Each pair has equal weight. A mean of 0.75 earns 15 of 20 points. | `20 × max(0, mean similarity)` |
 | Pace matching | Measure Chinese characters per second for 100 sentences at three reference speeds. For each pair, set `d = abs(ln(output rate / reference rate)) / ln(1.25)`. | `0.10 × mean(100 / (1 + 4d²))` |
 
 We normalize punctuation, case, abbreviations and numbers in both the target and the transcript. Paraformer-zh measures Mandarin character error rate (CER). Whisper large-v3 transcribes English for word error rate (WER). Qwen3-ASR-1.7B transcribes mixed speech with the language set to Chinese to reduce unintended translation. Mixed error rate (MER) counts Mandarin characters and English words. For pace, Silero VAD trims leading and trailing silence while retaining pauses within the sentence.
@@ -63,7 +63,7 @@ We normalize punctuation, case, abbreviations and numbers in both the target and
 | File | Contents |
 | :--- | :------- |
 | [leaderboard.csv](docs/data/leaderboard.csv) | Five models, raw metrics, component scores and totals |
-| [subsets.csv](docs/data/subsets.csv) | All 35 model–task pairs, with error counts, denominators and SIM |
+| [subsets.csv](docs/data/subsets.csv) | All 35 model–task pairs, with error counts, denominators and voice similarity |
 | [scores.json](docs/data/scores.json) | Full-precision results and ranks |
 | [breakdown.json](docs/data/breakdown.json) | Four Mandarin challenge categories, six code-switching categories and three speed settings |
 | [samples.json](docs/data/samples.json) | Reference recording IDs, corpus links, licenses, text, audio paths, SHA-256 hashes, durations and transcripts for 35 tests (45 comparisons including pace variants) |

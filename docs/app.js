@@ -94,15 +94,15 @@ let activeTrack = null;
 let transcripts = false;
 
 function columns() {
-  const total = {key: "total_score", label: "EchoBench score", max: 100};
-  const sim = {key: "sim", label: "Speaker SIM", digits: 4, max: 1};
-  const accuracy = {key: "accuracy", label: "Accuracy", type: "percent", max: 1};
-  const pace = {key: "prosody", label: "Pace / 100", max: 100};
+  const total = {key: "total_score", label: "Overall score", max: 100};
+  const sim = {key: "sim", label: "Voice similarity", digits: 4, max: 1};
+  const accuracy = {key: "accuracy", label: "Text accuracy", type: "percent", max: 1};
+  const pace = {key: "prosody", label: "Pace matching", max: 100};
   if (task === "overall") {
     if (raw) return [total, accuracy, sim, pace];
-    return [total, {key: "text_score", label: "Text", kind: "text", max: 70},
-      {key: "sim_score", label: "Voice", kind: "voice", max: 20},
-      {key: "prosody_score", label: "Pace", kind: "pace", max: 10}];
+    return [total, {key: "text_score", label: "Text accuracy", kind: "text", max: 70},
+      {key: "sim_score", label: "Voice similarity", kind: "voice", max: 20},
+      {key: "prosody_score", label: "Pace matching", kind: "pace", max: 10}];
   }
   const error = {key: "primary", label: tasks[task].metric, type: "percent", lower: true};
   if (task === "zh_prosody") {
@@ -172,16 +172,18 @@ function renderRanking() {
     const active = selected.key === col.key;
     const keyIcon = active ? (ascending ? "f145" : "f124") : "f127";
     const dot = col.kind ? `<i class="dot ${col.kind}"></i>` : "";
-    const suffix = col.kind ? `<span class="max"> / ${col.max}</span>` : "";
     return `<th scope="col" class="${active ? "sorted" : ""}" aria-sort="${active ? (ascending ? "ascending" : "descending") : "none"}">
-      <button data-sort="${col.key}">${dot}${col.label}${suffix}${icon(keyIcon)}</button></th>`;
+      <button data-sort="${col.key}">${dot}${col.label}${icon(keyIcon)}</button></th>`;
   }).join("");
   const best = cols.map(col => (col.lower ? Math.min : Math.max)(...rows.map(r => r.values[col.key])));
   const body = sorted.map(({id, values}) => {
     const rank = 1 + rows.filter(r => primary.lower ? r.values[primary.key] < values[primary.key] : r.values[primary.key] > values[primary.key]).length;
     const model = models[id];
-    const cells = cols.slice(1).map((col, index) => `<td class="number ${values[col.key] === best[index+1] ? "best" : ""}">
-      <span>${col.label}</span>${format(values[col.key], col)}</td>`).join("");
+    const cells = cols.slice(1).map((col, index) => {
+      const maxLabel = col.kind || col.key === "prosody" ? `<small class="max"> / ${col.max}</small>` : "";
+      return `<td class="number ${values[col.key] === best[index+1] ? "best" : ""}">
+        <span>${col.label}</span>${format(values[col.key], col)}${maxLabel}</td>`;
+    }).join("");
     return `<tr><td class="rank">${rank}</td><th scope="row" class="model">
       <button data-model="${id}" aria-label="View ${id} results">${logo(id)}<span>${model.name}<small>${model.org}</small></span></button></th>
       <td class="chart">${drawBar(id, values, primary, max)}</td>${cells}
@@ -192,13 +194,22 @@ function renderRanking() {
   if (pace) label = "Pace score out of 100";
   else if (!overall) label = {WER:"Word error rate", CER:"Character error rate", MER:"Mixed error rate"}[tasks[task].metric];
   const direction = primary.lower ? `Lower is better · 0–${Number((max * 100).toFixed(2))}% scale` : "Higher is better";
-  const toggles = overall || pace ? `<div class="switch"><button data-raw="false" aria-pressed="${!raw}">${pace ? "Speed bands" : "Scores"}</button><button data-raw="true" aria-pressed="${raw}">Raw metrics</button></div>` : "";
-  const hint = overall ? "Totals use unrounded scores. Select a model to see all seven tasks." : tasks[task].note;
+  const toggles = overall || pace ? `<div class="switch"><button data-raw="false" aria-pressed="${!raw}">${pace ? "Speed bands" : "Points"}</button><button data-raw="true" aria-pressed="${raw}">Raw metrics</button></div>` : "";
+  const voiceNote = raw ? "A similarity closer to 1 indicates a closer voice match." : "A raw similarity of 0.75 earns 15 of 20 points.";
+  const hint = overall ? `<a href="#voice-similarity">Voice similarity</a> measures how closely the clone matches the reference speaker. ${voiceNote}` : tasks[task].note;
+  const sortOptions = cols.map(col => `<option value="${col.key}" ${selected.key === col.key ? "selected" : ""}>${col.label}</option>`).join("");
   $("#results").innerHTML = `<div class="table-tools">
     <div class="label">${label} <span>·</span> ${direction}${overall ? "" : ` <span>·</span> ${count(subset.cases)} clips per model`}</div>
     <div class="actions">${toggles}<a class="quiet csv" href="data/${overall ? "leaderboard" : "subsets"}.csv" download aria-label="Download ${overall ? "leaderboard" : "task results"} CSV">${icon("f30a")} CSV</a></div></div>
+    <div class="mobile-sort"><label>Sort by <select id="sort-col">${sortOptions}</select></label><button data-reverse aria-label="Sort ${ascending ? "descending" : "ascending"}">${ascending ? "Ascending ↑" : "Descending ↓"}</button></div>
     <table id="scores" aria-label="${taskName(task)} results"><thead><tr><th scope="col" title="Rank by ${primary.label}">#</th><th scope="col">Model</th>${headers}<th scope="col">Listen</th></tr></thead><tbody>${body}</tbody></table>
     <div class="insight">${icon("f431")}<p>${hint}</p></div>${categoryTable()}`;
+  $("#sort-col").onchange = event => {
+    sortKey = event.target.value;
+    ascending = Boolean(cols.find(col => col.key === sortKey).lower);
+    renderRanking();
+    $("#sort-col").focus({preventScroll:true});
+  };
   for (const link of document.querySelectorAll("#tasks a")) {
     if (link.hash === "#" + task) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -214,7 +225,8 @@ function openModel(id) {
   }).join("");
   $("#model-content").innerHTML = `<h2 id="model-title">${logo(id)} ${info.name}</h2>
     <p>${id} · ${info.org}</p><p>${info.note}</p>
-    <table><thead><tr><th>Task</th><th>Error rate</th><th>SIM</th></tr></thead><tbody>${rows}</tbody></table>
+    <p>Voice similarity compares the generated voice with the reference speaker. A value closer to 1 means a closer match.</p>
+    <table><thead><tr><th>Task</th><th>Error rate</th><th>Voice similarity</th></tr></thead><tbody>${rows}</tbody></table>
     <p>Mean pace score <b>${scores.models[id].prosody.toFixed(2)} / 100</b></p>
     <div class="actions"><a href="${info.weights}">Weights</a><a href="${info.code}">Inference code</a></div>`;
   $("#model-dialog").showModal();
@@ -228,10 +240,14 @@ function playbackIcon(playing = false) {
   return `<svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">${shape}</svg>`;
 }
 
+function waveBars(clip) {
+  return clip.peaks.map(height => `<i style="height:${Math.max(7,height)}%"></i>`).join("");
+}
+
 function player(id, clip) {
   const isPrompt = id === "prompt";
   const name = isPrompt ? "Reference" : models[id].name;
-  const bars = clip.peaks.map(height => `<i style="height:${Math.max(7,height)}%"></i>`).join("");
+  const bars = waveBars(clip);
   const detail = clip.rate ? `${clip.rate.toFixed(2)} char/s` : isPrompt ? current.source : `${percent(clip.errors / clip.units)} ${tasks[current.subset].metric}`;
   return `<div class="track ${isPrompt ? "reference" : ""}" data-track="${id}">
     <div class="track-label">${isPrompt ? icon("f57c") : logo(id)}<strong>${name}</strong></div>
@@ -251,16 +267,26 @@ function bindTrack(track) {
   const seek = track.querySelector("input");
   const duration = track.querySelector(".duration");
   const peaks = track.querySelectorAll(".peaks i");
+  const cue = track.classList.contains("reference") ? $("#audition button") : null;
+  const cueBars = cue?.querySelectorAll(".peaks i");
+  if (cue) cue.onclick = () => play.click();
   function updatePlaying(playing) {
     track.classList.toggle("playing", playing);
     play.setAttribute("aria-label", `${playing ? "Pause" : "Play"} ${play.dataset.name}`);
     play.innerHTML = playbackIcon(playing);
+    if (cue) {
+      cue.classList.toggle("playing", playing);
+      cue.setAttribute("aria-label", playing ? "Pause reference recording" : "Play reference recording");
+      cue.querySelector(".cue-icon").innerHTML = playbackIcon(playing);
+    }
   }
   function showProgress(time) {
     seek.value = time;
     const playhead = time / Number(seek.max) * peaks.length;
     peaks.forEach((bar, i) => bar.classList.toggle("heard", i < playhead));
+    cueBars?.forEach((bar, i) => bar.classList.toggle("heard", i < playhead));
     duration.textContent = `${(time > 0 ? time : Number(seek.max)).toFixed(1)}s`;
+    if (cue) cue.querySelector(".cue-time").textContent = duration.textContent;
   }
   play.addEventListener("click", async () => {
     if (!audio.paused) {
@@ -300,6 +326,15 @@ function renderSamples() {
   const list = samples.filter(row => row.subset === key);
   const groups = [...new Set(list.map(groupId))];
   const speed = key === "zh_prosody";
+  const test = groups.indexOf(groupId(current)) + 1;
+  const speedLabel = speed ? ` · ${speeds[current.id.slice(-4)]}` : "";
+  const language = key.startsWith("zh_") ? "Mandarin" : "English";
+  $("#audition").innerHTML = `<button aria-label="Play reference recording" title="${current.source} · ${current.sourceId}">
+    <span class="cue-icon">${playbackIcon()}</span>
+    <span class="peaks" aria-hidden="true">${waveBars(current.prompt)}</span>
+    <span class="cue-caption">${language} reference · Test ${test}${speedLabel}</span>
+    <span class="cue-time">${current.prompt.duration.toFixed(1)}s</span>
+  </button>`;
   const groupButtons = groups.map((group, i) => `<button data-group="${group}" aria-pressed="${groupId(current) === group}">Test ${i + 1}</button>`).join("");
   const speedButtons = Object.entries(speeds).map(([code, name]) => `<button data-speed="${code}" aria-pressed="${current.id.endsWith(code)}">${name}</button>`).join("");
   $("#listen-task").value = key;
@@ -347,7 +382,7 @@ function route() {
       setTask(sample.subset, sample);
       $("#listen").scrollIntoView();
     }
-  } else if (["listen", "methodology", "leaderboard"].includes(hash)) {
+  } else if (["listen", "methodology", "leaderboard", "voice-similarity"].includes(hash)) {
     $("#" + hash).scrollIntoView();
   }
 }
@@ -361,6 +396,12 @@ function bindPage() {
     if (!button) return;
     const {sort, model, demo} = button.dataset;
     if (model) return openModel(model);
+    if (button.hasAttribute("data-reverse")) {
+      ascending = !ascending;
+      renderRanking();
+      $("[data-reverse]").focus({preventScroll:true});
+      return;
+    }
     if (demo) {
       $("#listen").scrollIntoView();
       const play = document.querySelector(`[data-track="${demo}"] .play`);
@@ -423,7 +464,7 @@ function bindPage() {
 
 async function loadData() {
   const read = async key => {
-    const response = await fetch(`data/${key}.json`);
+    const response = await fetch(`data/${key}.json?v=2`);
     if (!response.ok) throw new Error(`Could not load ${key}`);
     return response.json();
   };
