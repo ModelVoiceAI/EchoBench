@@ -54,26 +54,32 @@ const categoryNames = {
   domain_term: "Specialist terms", inter_sentential: "Sentence switches", named_entity: "Names", tech: "Tech terms"
 };
 const speeds = {s080: "0.8×", s100: "1.0×", s125: "1.25×"};
-const titles = {
-  zh_zh: ["Study session", "Group discussion"], en_en: ["School debate", "Public speaking"],
-  zh_en: ["Comparing shapes", "Homework club"], en_zh: ["Catching the bus", "Survey", "Tech support"],
-  zh_zh_hard: ["Repetition", "Tongue twister", "Classical verse"], zh_mix: ["Sampling", "Sensitivity analysis"],
-  zh_prosody: ["Pollution control", "Freezer temperature"]
-};
-const featured = {zh_mix: "zh_mix_000249", zh_prosody: "zh_prosody_000076_s080"};
 const translations = {
   zh_zh_000037: "Could we study in the morning? In the evening, just looking at those formulas makes me sleepy.",
   zh_zh_000014: "The note-taker should record different opinions without writing down every word everyone says.",
+  zh_zh_000637: "Who’s greeting people at tomorrow’s live demo? If you haven’t arranged it yet, I can get there early and lay out the materials.",
+  zh_zh_000438: "The road looked unremarkable on the map, but it was lovely to walk along. The garden walls were low enough to see everyone’s flowers. An older man even called through his gate to ask if the pear tree up ahead was in bloom yet.",
+  zh_zh_000892: "This deck of cards comes with a blank score sheet.",
   en_zh_000526: "We made the bus! We sat down clutching our bags, too winded even to complain about the long flight of stairs.",
   en_zh_000116: "Base your answers on the past week. Mark any questions you’re unsure about for now.",
   en_zh_000091: "Does the screen stay black when you turn it on, or can you see the desktop but the mouse won’t move?",
+  en_zh_000871: "As soon as I turned over my card, both people across from me laughed.",
+  en_zh_000548: "Your original route involves walking across the square to change trains. Since you have a large suitcase, I found another route where you can change trains inside the station. You can compare the travel times.",
   zh_mix_000396: "Only when the reviewers asked about sampling did the student pull out the group assignment flowchart from the back.",
   zh_mix_000249: "I forgot to save the sensitivity analysis we did in class. I’ll have to start over with the original spreadsheet.",
+  zh_mix_000094: "Did you hear that? Someone is knocking at the door. I’ll go check.",
+  zh_mix_000368: "The photo was so blurry I could only make out two sets of letters on the box, USB and HDMI.",
+  zh_mix_000174: "After the team building event, it turned out the one thing everyone wanted to do together was go home and sleep.",
   zh_zh_hard_000464: "One trip for a book, one for a pen. On the last trip I came back empty-handed, having forgotten what I wanted. I sat down, remembered, got up again, and made it to the door before realizing my glasses had been hanging from my collar all along.",
   zh_zh_hard_000133: "A thin monkey guards a hollow tree while a plump one holds peaches. In Taotao’s new puppet show, the thin monkey reaches out for a peach, but the rod holding it gets stuck before the other monkey can pass it over.",
   zh_zh_hard_000210: "The wind has stilled. Dust smells of flowers long gone. It’s late, and I’ve no heart to comb my hair. Everything is as it was, except the people. Tears come before words. They say spring still lingers at Twin Streams. I might take a little boat, but I fear it couldn’t carry all this sorrow.",
+  zh_zh_hard_000263: "The soup was meant for the dumplings we were having for dinner, but we kept getting slower at folding them, so the soup was ready first. Uncle kept checking his watch and telling us to make smaller dumplings. Grandma said big or small, they’d cook just fine as long as we didn’t tear the wrappers. I’d patched mine twice and was too embarrassed to put it on the plate. My cousin pressed a dimple into each side and said I’d marked it on purpose so I could find it later. When the bowls came out, everyone said theirs was the easiest to spot. Only Uncle, after a good long while spent eating with his head down, still couldn’t tell which one was his.",
+  zh_zh_hard_000039: "The early shift likes strong tea, the late shift likes weak tea. Only the old gatekeeper wants it weak on the early shift and strong on the late one. The first time I poured him a cup, I stood at the gate for ages before finally asking, “Sir, have you just arrived, or are you heading home?”",
   zh_prosody_000095: "Deal promptly with both longstanding heavy-metal pollution and sudden pollution incidents.",
-  zh_prosody_000076: "Set the freezer to minus twenty-two degrees Celsius."
+  zh_prosody_000076: "Set the freezer to minus twenty-two degrees Celsius.",
+  zh_prosody_000058: "Where can I find guidance on industry trends or advice on finding a job?",
+  zh_prosody_000044: "Three more young players from the national team may join the Greek league.",
+  zh_prosody_000068: "But an external power supply is still needed to start the process."
 };
 const ids = Object.keys(models);
 const taskIds = Object.keys(tasks);
@@ -88,15 +94,15 @@ let activeTrack = null;
 let transcripts = false;
 
 function columns() {
-  const total = {key: "total_score", label: "EchoBench score", max: 100};
-  const sim = {key: "sim", label: "Speaker SIM", digits: 4, max: 1};
-  const accuracy = {key: "accuracy", label: "Accuracy", type: "percent", max: 1};
-  const pace = {key: "prosody", label: "Pace / 100", max: 100};
+  const total = {key: "total_score", label: "Overall score", max: 100};
+  const sim = {key: "sim", label: "Voice similarity", digits: 4, max: 1};
+  const accuracy = {key: "accuracy", label: "Text accuracy", type: "percent", max: 1};
+  const pace = {key: "prosody", label: "Pace matching", max: 100};
   if (task === "overall") {
     if (raw) return [total, accuracy, sim, pace];
-    return [total, {key: "text_score", label: "Text", kind: "text", max: 70},
-      {key: "sim_score", label: "Voice", kind: "voice", max: 20},
-      {key: "prosody_score", label: "Pace", kind: "pace", max: 10}];
+    return [total, {key: "text_score", label: "Text accuracy", kind: "text", max: 70},
+      {key: "sim_score", label: "Voice similarity", kind: "voice", max: 20},
+      {key: "prosody_score", label: "Pace matching", kind: "pace", max: 10}];
   }
   const error = {key: "primary", label: tasks[task].metric, type: "percent", lower: true};
   if (task === "zh_prosody") {
@@ -166,16 +172,18 @@ function renderRanking() {
     const active = selected.key === col.key;
     const keyIcon = active ? (ascending ? "f145" : "f124") : "f127";
     const dot = col.kind ? `<i class="dot ${col.kind}"></i>` : "";
-    const suffix = col.kind ? `<span class="max"> / ${col.max}</span>` : "";
     return `<th scope="col" class="${active ? "sorted" : ""}" aria-sort="${active ? (ascending ? "ascending" : "descending") : "none"}">
-      <button data-sort="${col.key}">${dot}${col.label}${suffix}${icon(keyIcon)}</button></th>`;
+      <button data-sort="${col.key}">${dot}${col.label}${icon(keyIcon)}</button></th>`;
   }).join("");
   const best = cols.map(col => (col.lower ? Math.min : Math.max)(...rows.map(r => r.values[col.key])));
   const body = sorted.map(({id, values}) => {
     const rank = 1 + rows.filter(r => primary.lower ? r.values[primary.key] < values[primary.key] : r.values[primary.key] > values[primary.key]).length;
     const model = models[id];
-    const cells = cols.slice(1).map((col, index) => `<td class="number ${values[col.key] === best[index+1] ? "best" : ""}">
-      <span>${col.label}</span>${format(values[col.key], col)}</td>`).join("");
+    const cells = cols.slice(1).map((col, index) => {
+      const maxLabel = col.kind || col.key === "prosody" ? `<small class="max"> / ${col.max}</small>` : "";
+      return `<td class="number ${values[col.key] === best[index+1] ? "best" : ""}">
+        <span>${col.label}</span>${format(values[col.key], col)}${maxLabel}</td>`;
+    }).join("");
     return `<tr><td class="rank">${rank}</td><th scope="row" class="model">
       <button data-model="${id}" aria-label="View ${id} results">${logo(id)}<span>${model.name}<small>${model.org}</small></span></button></th>
       <td class="chart">${drawBar(id, values, primary, max)}</td>${cells}
@@ -186,13 +194,22 @@ function renderRanking() {
   if (pace) label = "Pace score out of 100";
   else if (!overall) label = {WER:"Word error rate", CER:"Character error rate", MER:"Mixed error rate"}[tasks[task].metric];
   const direction = primary.lower ? `Lower is better · 0–${Number((max * 100).toFixed(2))}% scale` : "Higher is better";
-  const toggles = overall || pace ? `<div class="switch"><button data-raw="false" aria-pressed="${!raw}">${pace ? "Speed bands" : "Scores"}</button><button data-raw="true" aria-pressed="${raw}">Raw metrics</button></div>` : "";
-  const hint = overall ? "Totals use unrounded scores. Select a model to see all seven tasks." : tasks[task].note;
+  const toggles = overall || pace ? `<div class="switch"><button data-raw="false" aria-pressed="${!raw}">${pace ? "Speed bands" : "Points"}</button><button data-raw="true" aria-pressed="${raw}">Raw metrics</button></div>` : "";
+  const voiceNote = raw ? "A similarity closer to 1 indicates a closer voice match." : "A raw similarity of 0.75 earns 15 of 20 points.";
+  const hint = overall ? `<a href="#voice-similarity">Voice similarity</a> measures how closely the clone matches the reference speaker. ${voiceNote}` : tasks[task].note;
+  const sortOptions = cols.map(col => `<option value="${col.key}" ${selected.key === col.key ? "selected" : ""}>${col.label}</option>`).join("");
   $("#results").innerHTML = `<div class="table-tools">
     <div class="label">${label} <span>·</span> ${direction}${overall ? "" : ` <span>·</span> ${count(subset.cases)} clips per model`}</div>
     <div class="actions">${toggles}<a class="quiet csv" href="data/${overall ? "leaderboard" : "subsets"}.csv" download aria-label="Download ${overall ? "leaderboard" : "task results"} CSV">${icon("f30a")} CSV</a></div></div>
+    <div class="mobile-sort"><label>Sort by <select id="sort-col">${sortOptions}</select></label><button data-reverse aria-label="Sort ${ascending ? "descending" : "ascending"}">${ascending ? "Ascending ↑" : "Descending ↓"}</button></div>
     <table id="scores" aria-label="${taskName(task)} results"><thead><tr><th scope="col" title="Rank by ${primary.label}">#</th><th scope="col">Model</th>${headers}<th scope="col">Listen</th></tr></thead><tbody>${body}</tbody></table>
     <div class="insight">${icon("f431")}<p>${hint}</p></div>${categoryTable()}`;
+  $("#sort-col").onchange = event => {
+    sortKey = event.target.value;
+    ascending = Boolean(cols.find(col => col.key === sortKey).lower);
+    renderRanking();
+    $("#sort-col").focus({preventScroll:true});
+  };
   for (const link of document.querySelectorAll("#tasks a")) {
     if (link.hash === "#" + task) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -208,20 +225,33 @@ function openModel(id) {
   }).join("");
   $("#model-content").innerHTML = `<h2 id="model-title">${logo(id)} ${info.name}</h2>
     <p>${id} · ${info.org}</p><p>${info.note}</p>
-    <table><thead><tr><th>Task</th><th>Error rate</th><th>SIM</th></tr></thead><tbody>${rows}</tbody></table>
+    <p>Voice similarity compares the generated voice with the reference speaker. A value closer to 1 means a closer match.</p>
+    <table><thead><tr><th>Task</th><th>Error rate</th><th>Voice similarity</th></tr></thead><tbody>${rows}</tbody></table>
     <p>Mean pace score <b>${scores.models[id].prosody.toFixed(2)} / 100</b></p>
     <div class="actions"><a href="${info.weights}">Weights</a><a href="${info.code}">Inference code</a></div>`;
   $("#model-dialog").showModal();
 }
 
+function playbackIcon(playing = false) {
+  // Both shapes have their visual center at (10, 10) in the same viewBox.
+  const shape = playing
+    ? '<rect x="4.5" y="3.5" width="4" height="13" rx="1"/><rect x="11.5" y="3.5" width="4" height="13" rx="1"/>'
+    : '<path d="M6 3.072 18 10 6 16.928Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>';
+  return `<svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">${shape}</svg>`;
+}
+
+function waveBars(clip) {
+  return clip.peaks.map(height => `<i style="height:${Math.max(7,height)}%"></i>`).join("");
+}
+
 function player(id, clip) {
   const isPrompt = id === "prompt";
   const name = isPrompt ? "Reference" : models[id].name;
-  const bars = clip.peaks.map(height => `<i style="height:${Math.max(7,height)}%"></i>`).join("");
+  const bars = waveBars(clip);
   const detail = clip.rate ? `${clip.rate.toFixed(2)} char/s` : isPrompt ? current.source : `${percent(clip.errors / clip.units)} ${tasks[current.subset].metric}`;
   return `<div class="track ${isPrompt ? "reference" : ""}" data-track="${id}">
     <div class="track-label">${isPrompt ? icon("f57c") : logo(id)}<strong>${name}</strong></div>
-    <button class="play" data-name="${name}" aria-label="Play ${name}">${icon("f4f4")}</button>
+    <button class="play" data-name="${name}" aria-label="Play ${name}">${playbackIcon()}</button>
     <div class="wave"><div class="peaks" aria-hidden="true">${bars}</div>
       <input type="range" min="0" max="${clip.duration}" value="0" step="0.01" aria-label="Seek ${name}"></div>
     <span class="duration">${clip.duration.toFixed(1)}s</span><span class="detail">${detail}</span>
@@ -237,16 +267,26 @@ function bindTrack(track) {
   const seek = track.querySelector("input");
   const duration = track.querySelector(".duration");
   const peaks = track.querySelectorAll(".peaks i");
+  const cue = track.classList.contains("reference") ? $("#audition button") : null;
+  const cueBars = cue?.querySelectorAll(".peaks i");
+  if (cue) cue.onclick = () => play.click();
   function updatePlaying(playing) {
     track.classList.toggle("playing", playing);
     play.setAttribute("aria-label", `${playing ? "Pause" : "Play"} ${play.dataset.name}`);
-    play.innerHTML = icon(playing ? "f4c3" : "f4f4");
+    play.innerHTML = playbackIcon(playing);
+    if (cue) {
+      cue.classList.toggle("playing", playing);
+      cue.setAttribute("aria-label", playing ? "Pause reference recording" : "Play reference recording");
+      cue.querySelector(".cue-icon").innerHTML = playbackIcon(playing);
+    }
   }
   function showProgress(time) {
     seek.value = time;
     const playhead = time / Number(seek.max) * peaks.length;
     peaks.forEach((bar, i) => bar.classList.toggle("heard", i < playhead));
+    cueBars?.forEach((bar, i) => bar.classList.toggle("heard", i < playhead));
     duration.textContent = `${(time > 0 ? time : Number(seek.max)).toFixed(1)}s`;
+    if (cue) cue.querySelector(".cue-time").textContent = duration.textContent;
   }
   play.addEventListener("click", async () => {
     if (!audio.paused) {
@@ -286,12 +326,21 @@ function renderSamples() {
   const list = samples.filter(row => row.subset === key);
   const groups = [...new Set(list.map(groupId))];
   const speed = key === "zh_prosody";
-  const groupButtons = groups.map((group, i) => `<button data-group="${group}" aria-pressed="${groupId(current) === group}">${titles[key][i]}</button>`).join("");
+  const test = groups.indexOf(groupId(current)) + 1;
+  const speedLabel = speed ? ` · ${speeds[current.id.slice(-4)]}` : "";
+  const language = key.startsWith("zh_") ? "Mandarin" : "English";
+  $("#audition").innerHTML = `<button aria-label="Play reference recording" title="${current.source} · ${current.sourceId}">
+    <span class="cue-icon">${playbackIcon()}</span>
+    <span class="peaks" aria-hidden="true">${waveBars(current.prompt)}</span>
+    <span class="cue-caption">${language} reference · Test ${test}${speedLabel}</span>
+    <span class="cue-time">${current.prompt.duration.toFixed(1)}s</span>
+  </button>`;
+  const groupButtons = groups.map((group, i) => `<button data-group="${group}" aria-pressed="${groupId(current) === group}">Test ${i + 1}</button>`).join("");
   const speedButtons = Object.entries(speeds).map(([code, name]) => `<button data-speed="${code}" aria-pressed="${current.id.endsWith(code)}">${name}</button>`).join("");
   $("#listen-task").value = key;
   $("#notice").textContent = "";
-  $("#samples").innerHTML = `<div class="choices"><div class="examples">${groupButtons}</div>
-    ${speed ? `<div class="switch">${speedButtons}</div>` : ""}</div>
+  $("#samples").innerHTML = `<div class="choices"><div class="examples" role="group" aria-label="Listening tests">${groupButtons}</div>
+    ${speed ? `<div class="switch" role="group" aria-label="Reference speed">${speedButtons}</div>` : ""}</div>
     <div class="script"><div><small>Target text</small><p lang="${key.endsWith('_en') ? "en" : "zh"}">${escapeText(current.target)}</p>
     ${translation ? `<p class="translation" aria-label="English translation">${escapeText(translation)}</p>` : ""}</div>
     <button id="transcripts" aria-pressed="${transcripts}">${icon("f228")} Transcripts</button></div>
@@ -312,7 +361,7 @@ function renderSamples() {
 function setTask(key, sample) {
   task = key;
   const group = key === "overall" ? "zh_zh" : key;
-  current = sample || samples.find(row => row.id === featured[group]) || samples.find(row => row.subset === group);
+  current = sample || samples.find(row => row.subset === group);
   raw = false;
   sortKey = columns()[0].key;
   ascending = Boolean(columns()[0].lower);
@@ -333,7 +382,7 @@ function route() {
       setTask(sample.subset, sample);
       $("#listen").scrollIntoView();
     }
-  } else if (["listen", "methodology", "leaderboard"].includes(hash)) {
+  } else if (["listen", "methodology", "leaderboard", "voice-similarity"].includes(hash)) {
     $("#" + hash).scrollIntoView();
   }
 }
@@ -347,6 +396,12 @@ function bindPage() {
     if (!button) return;
     const {sort, model, demo} = button.dataset;
     if (model) return openModel(model);
+    if (button.hasAttribute("data-reverse")) {
+      ascending = !ascending;
+      renderRanking();
+      $("[data-reverse]").focus({preventScroll:true});
+      return;
+    }
     if (demo) {
       $("#listen").scrollIntoView();
       const play = document.querySelector(`[data-track="${demo}"] .play`);
@@ -409,7 +464,7 @@ function bindPage() {
 
 async function loadData() {
   const read = async key => {
-    const response = await fetch(`data/${key}.json`);
+    const response = await fetch(`data/${key}.json?v=2`);
     if (!response.ok) throw new Error(`Could not load ${key}`);
     return response.json();
   };

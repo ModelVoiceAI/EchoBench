@@ -5,28 +5,38 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Original recording IDs, audio preparation, model terms and design credits for EchoBench's first voice cloning comparison.">
   <title>Credits and licenses · EchoBench</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <main class="wrap credits">
     <a href="index.html">← Back to EchoBench</a>
     <h1>Credits and licenses</h1>
-    <p>The 20 listening examples use 13 source recordings. Each example pairs one reference clip with five AI-generated readings of a target text. The <a href="data/samples.json">sample manifest</a> lists the texts, original recording IDs, file hashes and automatic transcripts.</p>
+    <p>We selected five tests for each of seven tasks using 28 source recordings. Each pace test has three speeds, giving 45 comparisons in all. Each comparison pairs one reference clip with five AI-generated readings of a target text. The <a href="data/samples.json">sample manifest</a> lists the texts, original recording IDs, file hashes and automatic transcripts.</p>
 
     <h2>Mandarin references</h2>
-    <p>Beijing Shell Shell Technology Co., Ltd. published <a href="https://www.openslr.org/93/">AISHELL-3</a> under the <a href="licenses/Apache-2.0.txt">Apache License 2.0</a>. All eight recordings come from the <a href="https://huggingface.co/datasets/AISHELL/AISHELL-3/tree/f20d5db4a31fe779ef07bb1af4ea92da5c786622/train">training split</a>. See the <a href="https://arxiv.org/abs/2010.11567">corpus paper by Yao Shi and colleagues</a>.</p>
+    <p>Beijing Shell Shell Technology Co., Ltd. published <a href="https://www.openslr.org/93/">AISHELL-3</a> under the <a href="licenses/Apache-2.0.txt">Apache License 2.0</a>. All 18 recordings come from the <a href="https://huggingface.co/datasets/AISHELL/AISHELL-3/tree/f20d5db4a31fe779ef07bb1af4ea92da5c786622/train">training split</a>. See the <a href="https://arxiv.org/abs/2010.11567">corpus paper by Yao Shi and colleagues</a>.</p>
     <div class="scroll">
       <table>
         <thead><tr><th scope="col">AISHELL-3 recording</th><th scope="col">EchoBench examples</th></tr></thead>
         <tbody>
-          <tr><td>SSB05440047</td><td>zh_zh_000037, zh_en_000037</td></tr>
-          <tr><td>SSB06030021</td><td>zh_zh_000014</td></tr>
-          <tr><td>SSB02000027</td><td>zh_en_000004, zh_zh_hard_000464</td></tr>
-          <tr><td>SSB05440078</td><td>zh_mix_000396</td></tr>
-          <tr><td>SSB07100034</td><td>zh_mix_000249, zh_prosody_000076 (all three speeds)</td></tr>
-          <tr><td>SSB06310085</td><td>zh_zh_hard_000133</td></tr>
-          <tr><td>SSB06230081</td><td>zh_zh_hard_000210</td></tr>
-          <tr><td>SSB06290057</td><td>zh_prosody_000095 (all three speeds)</td></tr>
+          <tr><td>SSB05440047</td><td><a href="index.html#listen/zh_zh_000037">zh_zh_000037</a>, <a href="index.html#listen/zh_en_000037">zh_en_000037</a></td></tr>
+          <tr><td>SSB06030021</td><td><a href="index.html#listen/zh_zh_000014">zh_zh_000014</a></td></tr>
+          <tr><td>SSB06010076</td><td><a href="index.html#listen/zh_zh_000637">zh_zh_000637</a>, <a href="index.html#listen/zh_en_000637">zh_en_000637</a></td></tr>
+          <tr><td>SSB04340031</td><td><a href="index.html#listen/zh_zh_000438">zh_zh_000438</a>, <a href="index.html#listen/zh_en_000438">zh_en_000438</a></td></tr>
+          <tr><td>SSB06070024</td><td><a href="index.html#listen/zh_zh_000892">zh_zh_000892</a>, <a href="index.html#listen/zh_en_000892">zh_en_000892</a></td></tr>
+          <tr><td>SSB02000027</td><td><a href="index.html#listen/zh_en_000004">zh_en_000004</a>, <a href="index.html#listen/zh_zh_hard_000464">zh_zh_hard_000464</a></td></tr>
+          <tr><td>SSB05440078</td><td><a href="index.html#listen/zh_mix_000396">zh_mix_000396</a></td></tr>
+          <tr><td>SSB07100034</td><td><a href="index.html#listen/zh_mix_000249">zh_mix_000249</a>, <a href="index.html#listen/zh_prosody_000076_s100">zh_prosody_000076</a> (all three speeds)</td></tr>
+          <tr><td>SSB06320079</td><td><a href="index.html#listen/zh_mix_000094">zh_mix_000094</a>, <a href="index.html#listen/zh_prosody_000044_s100">zh_prosody_000044</a> (all three speeds)</td></tr>
+          <tr><td>SSB03160060</td><td><a href="index.html#listen/zh_mix_000368">zh_mix_000368</a></td></tr>
+          <tr><td>SSB01390082</td><td><a href="index.html#listen/zh_mix_000174">zh_mix_000174</a></td></tr>
+          <tr><td>SSB06310085</td><td><a href="index.html#listen/zh_zh_hard_000133">zh_zh_hard_000133</a></td></tr>
+          <tr><td>SSB06230081</td><td><a href="index.html#listen/zh_zh_hard_000210">zh_zh_hard_000210</a></td></tr>
+          <tr><td>SSB06090071</td><td><a href="index.html#listen/zh_zh_hard_000263">zh_zh_hard_000263</a></td></tr>
+          <tr><td>SSB03750046</td><td><a href="index.html#listen/zh_zh_hard_000039">zh_zh_hard_000039</a></td></tr>
+          <tr><td>SSB06290057</td><td><a href="index.html#listen/zh_prosody_000095_s100">zh_prosody_000095</a> (all three speeds)</td></tr>
+          <tr><td>SSB06660088</td><td><a href="index.html#listen/zh_prosody_000058_s100">zh_prosody_000058</a> (all three speeds)</td></tr>
+          <tr><td>SSB01390008</td><td><a href="index.html#listen/zh_prosody_000068_s100">zh_prosody_000068</a> (all three speeds)</td></tr>
         </tbody>
       </table>
     </div>
@@ -39,11 +49,16 @@
       <table>
         <thead><tr><th scope="col">LibriTTS recording</th><th scope="col">Split</th><th scope="col">EchoBench example</th></tr></thead>
         <tbody>
-          <tr><td>3168_173564_000003_000000</td><td>train-clean-100</td><td>en_en_000006</td></tr>
-          <tr><td>6446_40544_000007_000001</td><td>train-clean-360</td><td>en_en_000014</td></tr>
-          <tr><td>887_123289_000008_000000</td><td>train-clean-100</td><td>en_zh_000526</td></tr>
-          <tr><td>7949_39970_000004_000004</td><td>train-clean-360</td><td>en_zh_000116</td></tr>
-          <tr><td>8088_284756_000000_000000</td><td>train-clean-100</td><td>en_zh_000091</td></tr>
+          <tr><td>3168_173564_000003_000000</td><td>train-clean-100</td><td><a href="index.html#listen/en_en_000006">en_en_000006</a></td></tr>
+          <tr><td>6446_40544_000007_000001</td><td>train-clean-360</td><td><a href="index.html#listen/en_en_000014">en_en_000014</a></td></tr>
+          <tr><td>8098_275181_000004_000000</td><td>train-clean-100</td><td><a href="index.html#listen/en_en_000063">en_en_000063</a></td></tr>
+          <tr><td>6000_55211_000007_000004</td><td>train-clean-100</td><td><a href="index.html#listen/en_en_000059">en_en_000059</a></td></tr>
+          <tr><td>1992_141719_000012_000009</td><td>train-clean-100</td><td><a href="index.html#listen/en_en_000384">en_en_000384</a></td></tr>
+          <tr><td>887_123289_000008_000000</td><td>train-clean-100</td><td><a href="index.html#listen/en_zh_000526">en_zh_000526</a></td></tr>
+          <tr><td>7949_39970_000004_000004</td><td>train-clean-360</td><td><a href="index.html#listen/en_zh_000116">en_zh_000116</a></td></tr>
+          <tr><td>8088_284756_000000_000000</td><td>train-clean-100</td><td><a href="index.html#listen/en_zh_000091">en_zh_000091</a></td></tr>
+          <tr><td>8123_275193_000004_000000</td><td>train-clean-100</td><td><a href="index.html#listen/en_zh_000871">en_zh_000871</a></td></tr>
+          <tr><td>5123_29120_000019_000000</td><td>train-clean-360</td><td><a href="index.html#listen/en_zh_000548">en_zh_000548</a></td></tr>
         </tbody>
       </table>
     </div>
