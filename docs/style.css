@@ -121,7 +121,8 @@ select{appearance:none;padding:7px 38px 7px 13px;line-height:1.4;width:100%}
 .script{background:#f5f6f8;border-radius:8px;margin-top:16px;padding:15px 20px}
 .script p{font-size:1.02rem;line-height:1.65;letter-spacing:.002em}
 .script small{color:var(--muted);display:block;font-size:.81rem;font-weight:550;margin-bottom:4px}
-.track{display:grid;grid-template-columns:190px 34px 1fr 55px 115px 24px;align-items:center;gap:16px;padding:15px 19px;border-bottom:1px solid #e8eaed;--progress:0%}
+.track{display:grid;grid-template-columns:190px 34px 1fr 55px var(--track-end,24px);align-items:center;gap:16px;padding:15px 19px;border-bottom:1px solid #e8eaed;--progress:0%}
+.track.paced{--track-end:105px 24px}
 .track.playing{background:#f5f8ff}
 .track-label{gap:12px;font-size:.93rem}
 .track-label strong{font-weight:615}
@@ -196,7 +197,7 @@ dialog td{font-size:.88rem}
  #scores th,#scores td{padding-left:9px;padding-right:9px}
  #scores td.number{padding-right:23px}
  #scores thead th:nth-child(3){width:31%}
- .track{grid-template-columns:158px 34px 1fr 48px 96px 24px}
+ .track{grid-template-columns:158px 34px 1fr 48px var(--track-end,24px)}
 }
 @media(max-width:860px){
  .head{gap:26px}
@@ -211,7 +212,7 @@ dialog td{font-size:.88rem}
  .number,.model button{font-size:.9rem}
  #scores thead th:nth-child(3){width:28%}
  #scores th button{gap:2px}
- .track{grid-template-columns:146px 32px 1fr 46px 95px 24px}
+ .track{grid-template-columns:146px 32px 1fr 46px var(--track-end,24px)}
  .label{font-size:.83rem}
  .plot{gap:6px}
  .plot b{font-size:.94rem}

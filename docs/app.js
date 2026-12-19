@@ -234,16 +234,16 @@ function player(id, clip) {
   const isPrompt = id === "prompt";
   const name = isPrompt ? "Reference" : models[id].name;
   const bars = clip.peaks.map(height => `<i style="height:${Math.max(7,height)}%"></i>`).join("");
-  const detail = clip.rate ? `${clip.rate.toFixed(2)} char/s` : isPrompt ? current.source : `${percent(clip.errors / clip.units)} ${tasks[current.subset].metric}`;
+  const pace = clip.rate ? `<span class="detail">${clip.rate.toFixed(2)} char/s</span>` : "";
   const caption = isPrompt
     ? `<p class="reference-text" id="reference-text"><small>Reference text</small> <span lang="${current.subset.slice(0, 2)}">${escapeText(current.promptText)}</span></p>`
     : "";
-  return `<div class="track ${isPrompt ? "reference" : ""}" data-track="${id}">
+  return `<div class="track${isPrompt ? " reference" : ""}${pace ? " paced" : ""}" data-track="${id}">
     <div class="track-label">${isPrompt ? icon("f57c") : logo(id)}<strong>${name}</strong></div>
     <button class="play" data-name="${name}" aria-label="Play ${name}"${isPrompt ? ' aria-describedby="reference-text"' : ""}>${playbackIcon()}</button>
     <div class="wave"><div class="peaks" aria-hidden="true">${bars}</div>
       <input type="range" min="0" max="${clip.duration}" value="0" step="0.01" aria-label="Seek ${name}"></div>
-    <span class="duration">${clip.duration.toFixed(1)}s</span><span class="detail">${detail}</span>
+    <span class="duration">${clip.duration.toFixed(1)}s</span>${pace}
     <a href="${clip.file}" download="${current.id}-${clip.file.split('/').pop()}" aria-label="Download ${name} WAV" class="download" title="Download WAV">${icon("f30a")}</a>
     <audio preload="none" src="${clip.file}"></audio>
     ${caption}
