@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Compare five zero-shot voice cloning models on English, Mandarin, code-switching, and speaking rate. Listen to the same prompt and text across models.">
   <title>EchoBench · Voice Cloning Leaderboard</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=3">
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <script defer src="app.js?v=2"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 <body>
   <header>
     <div class="wrap head">
-      <a href="#overall" class="brand" aria-label="EchoBench leaderboard"><svg class="mark" aria-hidden="true" width="42" height="36" viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round">
-        <path d="M2 15v6M8 10v16M14 3v30M20 10v16M26 14v8"/>
-        <path d="M32 9v18M38 14v8" stroke="var(--voice)"/>
-      </svg>EchoBench</a>
+      <a href="#overall" class="brand" aria-label="EchoBench leaderboard"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>EchoBench</a>
       <nav aria-label="Main">
         <a href="#leaderboard" class="selected">Leaderboard</a>
         <a href="#listen">Listen</a>
@@ -28,11 +29,10 @@
     <section id="leaderboard">
       <div class="intro">
         <div>
-          <div class="edition">ModelVoiceAI <span> / </span> December 2026</div>
           <h1>Voice Cloning Leaderboard</h1>
-          <p>Five models, seven tasks and 5,300 prompts per model in Mandarin and English.</p>
+          <p>Five zero-shot models tested on the same 5,300 prompts across seven tasks.</p>
         </div>
-        <div id="audition"></div>
+        <div class="edition">ModelVoiceAI <span>·</span> Dec 2026</div>
       </div>
       <div class="bar"><div class="tasks" id="tasks" aria-label="Evaluation task"></div></div>
       <div id="results" aria-live="polite">
