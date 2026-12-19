@@ -146,6 +146,9 @@ select{appearance:none;padding:7px 38px 7px 13px;line-height:1.4;width:100%}
 .download{padding:4px}
 .download:hover{color:var(--blue)}
 .download .ico{font-size:.95rem}
+.reference{row-gap:6px}
+.reference-text{grid-column:1/-1;line-height:1.55;font-size:.95rem;color:#39414b;overflow-wrap:anywhere}
+.reference-text small{display:inline-block;font-size:.81rem;font-weight:550;color:var(--muted);margin-right:8px}
 .transcript{display:none;grid-column:1/-1;overflow-wrap:anywhere;color:#39414b;padding-left:1px;font-size:.98rem}
 .transcript small{display:inline-block;color:var(--muted);font-size:.8rem}
 .expanded .transcript{display:block}

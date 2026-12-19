@@ -236,15 +236,18 @@ function player(id, clip) {
   const name = isPrompt ? "Reference" : models[id].name;
   const bars = clip.peaks.map(height => `<i style="height:${Math.max(7,height)}%"></i>`).join("");
   const detail = clip.rate ? `${clip.rate.toFixed(2)} char/s` : isPrompt ? current.source : `${percent(clip.errors / clip.units)} ${tasks[current.subset].metric}`;
+  const caption = isPrompt
+    ? `<p class="reference-text" id="reference-text"><small>Reference text</small> <span lang="${current.subset.slice(0, 2)}">${escapeText(current.promptText)}</span></p>`
+    : `<p class="transcript" lang="${current.subset.endsWith("_en") ? "en" : "zh"}">${escapeText(clip.asr)} <small>${clip.errors} / ${clip.units} ${tasks[current.subset].metric} edits</small></p>`;
   return `<div class="track ${isPrompt ? "reference" : ""}" data-track="${id}">
     <div class="track-label">${isPrompt ? icon("f57c") : logo(id)}<strong>${name}</strong></div>
-    <button class="play" data-name="${name}" aria-label="Play ${name}">${playbackIcon()}</button>
+    <button class="play" data-name="${name}" aria-label="Play ${name}"${isPrompt ? ' aria-describedby="reference-text"' : ""}>${playbackIcon()}</button>
     <div class="wave"><div class="peaks" aria-hidden="true">${bars}</div>
       <input type="range" min="0" max="${clip.duration}" value="0" step="0.01" aria-label="Seek ${name}"></div>
     <span class="duration">${clip.duration.toFixed(1)}s</span><span class="detail">${detail}</span>
     <a href="${clip.file}" download="${current.id}-${clip.file.split('/').pop()}" aria-label="Download ${name} WAV" class="download" title="Download WAV">${icon("f30a")}</a>
     <audio preload="none" src="${clip.file}"></audio>
-    <p class="transcript" lang="${isPrompt ? current.subset.slice(0,2) : current.subset.endsWith('_en') ? "en" : "zh"}">${escapeText(isPrompt ? current.promptText : clip.asr)}${isPrompt ? "" : ` <small>${clip.errors} / ${clip.units} ${tasks[current.subset].metric} edits</small>`}</p>
+    ${caption}
   </div>`;
 }
 
@@ -311,7 +314,7 @@ function renderSamples() {
     ${speed ? `<div class="switch" role="group" aria-label="Reference speed">${speedButtons}</div>` : ""}</div>
     <div class="script"><div><small>Target text</small><p lang="${key.endsWith('_en') ? "en" : "zh"}">${escapeText(current.target)}</p>
     ${translation ? `<p class="translation" aria-label="English translation">${escapeText(translation)}</p>` : ""}</div>
-    <button id="transcripts" aria-pressed="${transcripts}">${icon("f228")} Transcripts</button></div>
+    <button id="transcripts" aria-pressed="${transcripts}">${icon("f228")} Model transcripts</button></div>
     <div id="tracks" class="${transcripts ? "expanded" : ""}">
       ${player("prompt", current.prompt)}${ids.map(id => player(id, current.outputs[id])).join("")}
     </div>
