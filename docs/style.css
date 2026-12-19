@@ -22,7 +22,7 @@ button:disabled{opacity:.5}
 .wrap{width:min(1184px,91%);margin:auto}
 header{border-bottom:1px solid var(--line)}
 .head,.brand,nav,.github,.section-title,.intro,.actions,.table-tools,.choices,.examples,.switch,.quiet,.label,.tasks,.script,.track-label,.source,footer{display:flex;align-items:center}
-.head{gap:58px;min-height:72px}
+.head{gap:58px;min-height:62px}
 .brand{gap:10px;font-weight:750;font-size:1.35rem;letter-spacing:-.057em}
 .brand,.github,nav a,.tasks a,.quiet,.download{color:inherit;text-decoration:none}
 .brand:hover,.github:hover,nav a:hover,.tasks a:hover,.quiet:hover,.download:hover{text-decoration:none}
@@ -41,11 +41,11 @@ nav a.selected{font-weight:650}
 .github .ico{font-size:1.1rem}
 .github:hover,.quiet:hover,.icon-btn:hover,.select:hover,#transcripts:hover,.examples button:hover{background:var(--light)}
 .intro,.section-title,.table-tools,.choices,.script{justify-content:space-between;gap:18px}
-.intro{padding:44px 0 30px;align-items:flex-end}
+.intro{padding:26px 0 16px;align-items:flex-end}
 h1,h2{font-family:STIX,Georgia,serif;font-weight:490;letter-spacing:-.038em;line-height:1.1}
-h1{font-size:clamp(2.5rem,4.2vw,3.45rem)}
-h2{font-size:2.12rem}
-.intro p{color:var(--muted);margin-top:6px;font-size:1.02rem;line-height:1.55}
+h1{font-size:clamp(2.125rem,3.2vw,2.5rem)}
+h2{font-size:1.88rem}
+.intro p{color:var(--muted);margin-top:4px;font-size:.96rem;line-height:1.5}
 .edition,.label,.source,.insight,.max,.loading{color:var(--muted)}
 .edition{font-size:.85rem;white-space:nowrap;margin-bottom:3px}
 .edition span,.label span{margin:0 5px;color:#999}
@@ -54,7 +54,7 @@ h2{font-size:2.12rem}
 .tasks a{padding:11px 0 12px;white-space:nowrap;color:#565b62;font-size:.935rem;letter-spacing:-.018em;font-weight:530;border-bottom:3px solid transparent}
 .tasks a[aria-current]{color:var(--ink);font-weight:660;border-color:var(--ink)}
 .tasks a:hover{color:var(--ink);border-color:#abb1b7}
-.table-tools{min-height:73px;padding:14px 0}
+.table-tools{min-height:60px;padding:11px 0}
 .label{display:block;font-size:.8875rem}
 .actions,.quiet{gap:10px}
 .switch{border:1px solid var(--line);padding:3px;background:#f4f5f6;border-radius:8px}
@@ -109,7 +109,7 @@ td.rank,#scores thead th:first-child{width:52px}
 .insight .ico{font-size:.89rem;margin-top:3px}
 .breakdown{margin-top:16px}
 .scroll{overflow-x:auto}
-#listen,#methodology{margin-top:46px;scroll-margin-top:22px}
+#listen,#methodology{margin-top:36px;scroll-margin-top:22px}
 .section-title{margin-bottom:18px}
 .select{display:flex;align-items:center;padding:0;position:relative}
 select{appearance:none;padding:7px 38px 7px 13px;line-height:1.4;width:100%}
@@ -202,10 +202,9 @@ dialog td{font-size:.88rem}
 }
 @media(max-width:860px){
  .head{gap:26px}
- .intro{padding-top:32px}
+ .intro{padding-top:22px}
  .edition,.max{display:none}
  .tasks{gap:22px}
- .table-tools{min-height:64px}
  .method-grid{grid-template-columns:1fr;gap:25px}
  .method-grid code{align-self:start}
  .model .provider{width:24px;height:24px}
@@ -230,22 +229,22 @@ dialog td{font-size:.88rem}
 }
 @media(max-width:750px){
  .wrap{width:calc(100% - 34px)}
- .head{gap:14px;min-height:61px}
+ .head{gap:14px;min-height:54px}
  .brand{font-size:1.15rem;gap:7px}
  .mark{width:30px;height:30px;gap:2px;border-radius:8px}
  nav{gap:16px;margin-left:auto}
  nav a{font-size:.83rem}
  nav a:first-child,.github span{display:none}
  .github{padding:4px;margin-left:0;border:0}
- .intro{padding:30px 0 18px}
- h1{font-size:clamp(2rem,6.9vw,2.6rem)}
+ .intro{padding:18px 0 13px}
+ h1{font-size:clamp(1.5rem,.8rem + 3.6vw,2.125rem)}
  .intro p{font-size:.94rem;max-width:56ch}
- h2{font-size:1.84rem}
+ h2{font-size:clamp(1.4rem,6.2vw,1.7rem)}
  .tasks{flex-wrap:wrap;gap:7px;overflow:visible}
  .tasks a,.tasks a[aria-current]{font-size:.8rem;padding:6px 10px;border:0;border-radius:6px;background:var(--light)}
  .tasks a[aria-current]{color:white;background:var(--ink)}
  .bar{border-bottom:0}
- .table-tools{padding:17px 0 7px;min-height:0;flex-wrap:wrap;gap:10px}
+ .table-tools{padding:12px 0 4px;min-height:0;flex-wrap:wrap;gap:10px}
  .table-tools:has(.switch) .label{display:none}
  .table-tools:has(.switch) .actions{width:100%;justify-content:space-between}
  .switch button,.quiet{font-size:.82rem;min-height:27px}
@@ -274,7 +273,7 @@ dialog td{font-size:.88rem}
  .number:nth-child(5){grid-column:3;text-align:center}
  .number:nth-child(6){grid-column:4/6;text-align:right}
  .number span{display:block;color:var(--muted);font-weight:430;font-size:.77rem}
- #listen,#methodology{margin-top:36px}
+ #listen,#methodology{margin-top:28px}
  .section-title{flex-wrap:wrap;gap:12px}
  .select{font-size:.82rem}
  .actions{gap:7px}
@@ -313,6 +312,10 @@ dialog td{font-size:.88rem}
  .examples button{font-size:.8rem;padding:10px 2px}
  #listen .section-title{display:block}
  #listen .section-title .actions{justify-content:space-between;margin-top:15px}
+}
+@media(min-width:375px) and (max-width:460px){
+ .tasks{display:grid;grid-template-columns:1fr 1fr 1.45fr 1.45fr;gap:5px}
+ .tasks a,.tasks a[aria-current]{text-align:center;padding-inline:2px}
 }
 @media(max-width:355px){
  nav a:nth-child(3){display:none}
