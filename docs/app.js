@@ -54,26 +54,32 @@ const categoryNames = {
   domain_term: "Specialist terms", inter_sentential: "Sentence switches", named_entity: "Names", tech: "Tech terms"
 };
 const speeds = {s080: "0.8×", s100: "1.0×", s125: "1.25×"};
-const titles = {
-  zh_zh: ["Study session", "Group discussion"], en_en: ["School debate", "Public speaking"],
-  zh_en: ["Comparing shapes", "Homework club"], en_zh: ["Catching the bus", "Survey", "Tech support"],
-  zh_zh_hard: ["Repetition", "Tongue twister", "Classical verse"], zh_mix: ["Sampling", "Sensitivity analysis"],
-  zh_prosody: ["Pollution control", "Freezer temperature"]
-};
-const featured = {zh_mix: "zh_mix_000249", zh_prosody: "zh_prosody_000076_s080"};
 const translations = {
   zh_zh_000037: "Could we study in the morning? In the evening, just looking at those formulas makes me sleepy.",
   zh_zh_000014: "The note-taker should record different opinions without writing down every word everyone says.",
+  zh_zh_000637: "Who’s greeting people at tomorrow’s live demo? If you haven’t arranged it yet, I can get there early and lay out the materials.",
+  zh_zh_000438: "The road looked unremarkable on the map, but it was lovely to walk along. The garden walls were low enough to see everyone’s flowers. An older man even called through his gate to ask if the pear tree up ahead was in bloom yet.",
+  zh_zh_000892: "This deck of cards comes with a blank score sheet.",
   en_zh_000526: "We made the bus! We sat down clutching our bags, too winded even to complain about the long flight of stairs.",
   en_zh_000116: "Base your answers on the past week. Mark any questions you’re unsure about for now.",
   en_zh_000091: "Does the screen stay black when you turn it on, or can you see the desktop but the mouse won’t move?",
+  en_zh_000871: "As soon as I turned over my card, both people across from me laughed.",
+  en_zh_000548: "Your original route involves walking across the square to change trains. Since you have a large suitcase, I found another route where you can change trains inside the station. You can compare the travel times.",
   zh_mix_000396: "Only when the reviewers asked about sampling did the student pull out the group assignment flowchart from the back.",
   zh_mix_000249: "I forgot to save the sensitivity analysis we did in class. I’ll have to start over with the original spreadsheet.",
+  zh_mix_000094: "Did you hear that? Someone is knocking at the door. I’ll go check.",
+  zh_mix_000368: "The photo was so blurry I could only make out two sets of letters on the box, USB and HDMI.",
+  zh_mix_000174: "After the team building event, it turned out the one thing everyone wanted to do together was go home and sleep.",
   zh_zh_hard_000464: "One trip for a book, one for a pen. On the last trip I came back empty-handed, having forgotten what I wanted. I sat down, remembered, got up again, and made it to the door before realizing my glasses had been hanging from my collar all along.",
   zh_zh_hard_000133: "A thin monkey guards a hollow tree while a plump one holds peaches. In Taotao’s new puppet show, the thin monkey reaches out for a peach, but the rod holding it gets stuck before the other monkey can pass it over.",
   zh_zh_hard_000210: "The wind has stilled. Dust smells of flowers long gone. It’s late, and I’ve no heart to comb my hair. Everything is as it was, except the people. Tears come before words. They say spring still lingers at Twin Streams. I might take a little boat, but I fear it couldn’t carry all this sorrow.",
+  zh_zh_hard_000263: "The soup was meant for the dumplings we were having for dinner, but we kept getting slower at folding them, so the soup was ready first. Uncle kept checking his watch and telling us to make smaller dumplings. Grandma said big or small, they’d cook just fine as long as we didn’t tear the wrappers. I’d patched mine twice and was too embarrassed to put it on the plate. My cousin pressed a dimple into each side and said I’d marked it on purpose so I could find it later. When the bowls came out, everyone said theirs was the easiest to spot. Only Uncle, after a good long while spent eating with his head down, still couldn’t tell which one was his.",
+  zh_zh_hard_000039: "The early shift likes strong tea, the late shift likes weak tea. Only the old gatekeeper wants it weak on the early shift and strong on the late one. The first time I poured him a cup, I stood at the gate for ages before finally asking, “Sir, have you just arrived, or are you heading home?”",
   zh_prosody_000095: "Deal promptly with both longstanding heavy-metal pollution and sudden pollution incidents.",
-  zh_prosody_000076: "Set the freezer to minus twenty-two degrees Celsius."
+  zh_prosody_000076: "Set the freezer to minus twenty-two degrees Celsius.",
+  zh_prosody_000058: "Where can I find guidance on industry trends or advice on finding a job?",
+  zh_prosody_000044: "Three more young players from the national team may join the Greek league.",
+  zh_prosody_000068: "But an external power supply is still needed to start the process."
 };
 const ids = Object.keys(models);
 const taskIds = Object.keys(tasks);
@@ -214,6 +220,14 @@ function openModel(id) {
   $("#model-dialog").showModal();
 }
 
+function playbackIcon(playing = false) {
+  // Both shapes have their visual center at (10, 10) in the same viewBox.
+  const shape = playing
+    ? '<rect x="4.5" y="3.5" width="4" height="13" rx="1"/><rect x="11.5" y="3.5" width="4" height="13" rx="1"/>'
+    : '<path d="M6 3.072 18 10 6 16.928Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>';
+  return `<svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">${shape}</svg>`;
+}
+
 function player(id, clip) {
   const isPrompt = id === "prompt";
   const name = isPrompt ? "Reference" : models[id].name;
@@ -221,7 +235,7 @@ function player(id, clip) {
   const detail = clip.rate ? `${clip.rate.toFixed(2)} char/s` : isPrompt ? current.source : `${percent(clip.errors / clip.units)} ${tasks[current.subset].metric}`;
   return `<div class="track ${isPrompt ? "reference" : ""}" data-track="${id}">
     <div class="track-label">${isPrompt ? icon("f57c") : logo(id)}<strong>${name}</strong></div>
-    <button class="play" data-name="${name}" aria-label="Play ${name}">${icon("f4f4")}</button>
+    <button class="play" data-name="${name}" aria-label="Play ${name}">${playbackIcon()}</button>
     <div class="wave"><div class="peaks" aria-hidden="true">${bars}</div>
       <input type="range" min="0" max="${clip.duration}" value="0" step="0.01" aria-label="Seek ${name}"></div>
     <span class="duration">${clip.duration.toFixed(1)}s</span><span class="detail">${detail}</span>
@@ -240,7 +254,7 @@ function bindTrack(track) {
   function updatePlaying(playing) {
     track.classList.toggle("playing", playing);
     play.setAttribute("aria-label", `${playing ? "Pause" : "Play"} ${play.dataset.name}`);
-    play.innerHTML = icon(playing ? "f4c3" : "f4f4");
+    play.innerHTML = playbackIcon(playing);
   }
   function showProgress(time) {
     seek.value = time;
@@ -286,12 +300,12 @@ function renderSamples() {
   const list = samples.filter(row => row.subset === key);
   const groups = [...new Set(list.map(groupId))];
   const speed = key === "zh_prosody";
-  const groupButtons = groups.map((group, i) => `<button data-group="${group}" aria-pressed="${groupId(current) === group}">${titles[key][i]}</button>`).join("");
+  const groupButtons = groups.map((group, i) => `<button data-group="${group}" aria-pressed="${groupId(current) === group}">Test ${i + 1}</button>`).join("");
   const speedButtons = Object.entries(speeds).map(([code, name]) => `<button data-speed="${code}" aria-pressed="${current.id.endsWith(code)}">${name}</button>`).join("");
   $("#listen-task").value = key;
   $("#notice").textContent = "";
-  $("#samples").innerHTML = `<div class="choices"><div class="examples">${groupButtons}</div>
-    ${speed ? `<div class="switch">${speedButtons}</div>` : ""}</div>
+  $("#samples").innerHTML = `<div class="choices"><div class="examples" role="group" aria-label="Listening tests">${groupButtons}</div>
+    ${speed ? `<div class="switch" role="group" aria-label="Reference speed">${speedButtons}</div>` : ""}</div>
     <div class="script"><div><small>Target text</small><p lang="${key.endsWith('_en') ? "en" : "zh"}">${escapeText(current.target)}</p>
     ${translation ? `<p class="translation" aria-label="English translation">${escapeText(translation)}</p>` : ""}</div>
     <button id="transcripts" aria-pressed="${transcripts}">${icon("f228")} Transcripts</button></div>
@@ -312,7 +326,7 @@ function renderSamples() {
 function setTask(key, sample) {
   task = key;
   const group = key === "overall" ? "zh_zh" : key;
-  current = sample || samples.find(row => row.id === featured[group]) || samples.find(row => row.subset === group);
+  current = sample || samples.find(row => row.subset === group);
   raw = false;
   sortKey = columns()[0].key;
   ascending = Boolean(columns()[0].lower);
