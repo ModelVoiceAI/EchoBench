@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Original recording IDs, audio preparation, model terms and design credits for EchoBench's first voice cloning comparison.">
+  <title>Credits and licenses · EchoBench</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap credits">
+    <a href="index.html">← Back to EchoBench</a>
+    <h1>Credits and licenses</h1>
+    <p>The 20 listening examples use 13 source recordings. Each example pairs one reference clip with five AI-generated readings of a target text. The <a href="data/samples.json">sample manifest</a> lists the texts, original recording IDs, file hashes and automatic transcripts.</p>
+
+    <h2>Mandarin references</h2>
+    <p>Beijing Shell Shell Technology Co., Ltd. published <a href="https://www.openslr.org/93/">AISHELL-3</a> under the <a href="licenses/Apache-2.0.txt">Apache License 2.0</a>. All eight recordings come from the <a href="https://huggingface.co/datasets/AISHELL/AISHELL-3/tree/f20d5db4a31fe779ef07bb1af4ea92da5c786622/train">training split</a>. See the <a href="https://arxiv.org/abs/2010.11567">corpus paper by Yao Shi and colleagues</a>.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">AISHELL-3 recording</th><th scope="col">EchoBench examples</th></tr></thead>
+        <tbody>
+          <tr><td>SSB05440047</td><td>zh_zh_000037, zh_en_000037</td></tr>
+          <tr><td>SSB06030021</td><td>zh_zh_000014</td></tr>
+          <tr><td>SSB02000027</td><td>zh_en_000004, zh_zh_hard_000464</td></tr>
+          <tr><td>SSB05440078</td><td>zh_mix_000396</td></tr>
+          <tr><td>SSB07100034</td><td>zh_mix_000249, zh_prosody_000076 (all three speeds)</td></tr>
+          <tr><td>SSB06310085</td><td>zh_zh_hard_000133</td></tr>
+          <tr><td>SSB06230081</td><td>zh_zh_hard_000210</td></tr>
+          <tr><td>SSB06290057</td><td>zh_prosody_000095 (all three speeds)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The target text for zh_zh_hard_000210 is Li Qingzhao’s poem <cite lang="zh-Hans">《武陵春·春晚》</cite>.</p>
+
+    <h2>English references</h2>
+    <p>Heiga Zen and colleagues prepared <a href="https://www.openslr.org/60/">LibriTTS</a> from LibriVox recordings and Project Gutenberg texts. They released the corpus under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. See the <a href="https://arxiv.org/abs/1904.02882">LibriTTS paper</a>.</p>
+    <p>We extracted each utterance from a longer clip using the segment boundaries in <a href="https://huggingface.co/datasets/sdialog/voices-libritts/tree/abd763ad4f63c6df094bd63c54407ca4a66b27c4">SDialog’s voices-libritts collection</a>. SDialog lists its collection under <a href="licenses/Apache-2.0.txt">Apache 2.0</a>. The underlying LibriTTS recordings retain their CC BY 4.0 attribution.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">LibriTTS recording</th><th scope="col">Split</th><th scope="col">EchoBench example</th></tr></thead>
+        <tbody>
+          <tr><td>3168_173564_000003_000000</td><td>train-clean-100</td><td>en_en_000006</td></tr>
+          <tr><td>6446_40544_000007_000001</td><td>train-clean-360</td><td>en_en_000014</td></tr>
+          <tr><td>887_123289_000008_000000</td><td>train-clean-100</td><td>en_zh_000526</td></tr>
+          <tr><td>7949_39970_000004_000004</td><td>train-clean-360</td><td>en_zh_000116</td></tr>
+          <tr><td>8088_284756_000000_000000</td><td>train-clean-100</td><td>en_zh_000091</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Audio preparation</h2>
+    <p>We trimmed silence at both ends of each reference and added 200 ms of silence on each side. For the pace task, we applied FFmpeg’s <code>atempo</code> filter to the trimmed speech at 0.8× and 1.25× before padding. The 1.0× version preserves the original speech samples. We changed a few characters in each pace target while keeping the character count constant.</p>
+    <p>Each model track is the original WAV used for scoring. We checked every track against its archived SHA-256 hash. The corpus licenses above apply to the reference recordings. The synthetic readings do not represent statements by the original speakers.</p>
+
+    <h2>Model terms</h2>
+    <p>These clips document a research comparison of <a href="https://huggingface.co/openbmb/VoxCPM2">VoxCPM2</a>, <a href="https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512">CosyVoice3</a>, <a href="https://huggingface.co/IndexTeam/IndexTTS-2.5">IndexTTS2.5</a>, <a href="https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base">Qwen3-TTS</a> and <a href="https://huggingface.co/FireRedTeam/FireRedTTS3">FireRedTTS3-Base</a>. The FireRed team designates zero-shot voice cloning for <a href="https://huggingface.co/FireRedTeam/FireRedTTS3#usage-disclaimer">academic research only</a>.</p>
+    <p>IndexTTS2.5 is subject to the bilibili Model Use License Agreement. See the <a href="licenses/IndexTTS-en.txt">English terms</a> and the <a href="licenses/IndexTTS-zh.txt" hreflang="zh">controlling Chinese text</a>. The original notice in section 4.1(a) reads as follows.</p>
+    <p lang="zh-Hans">“该衍生品对原模型所作的任何改动与原模型原始权利人无关，原始权利人对该衍生品不背书、不担保、不承担责任”。</p>
+    <p>The original rights holder bears no responsibility for modifications and provides no endorsement or warranty for the derivative work.</p>
+
+    <h2>Figures, logos and fonts</h2>
+    <p>ModelVoiceAI prepared the text and figures for its first EchoBench article. The original charts cover <a href="figures/overall.png">overall results</a>, <a href="figures/same-language.png">same-language cloning</a>, <a href="figures/cross-language.png">cross-language cloning</a>, <a href="figures/hard.png">challenging Mandarin</a>, <a href="figures/mixed.png">code-switching</a> and <a href="figures/speed.png">pace matching</a>. Logos belong to their respective owners and identify the model providers.</p>
+    <p><a href="licenses/Inter-OFL.txt">Inter</a>, <a href="licenses/NotoSansSC-OFL.txt">Noto Sans SC</a> and <a href="licenses/STIX-OFL.txt">STIX Two Text</a> are distributed under the SIL Open Font License 1.1. <a href="licenses/Bootstrap-Icons.txt">Bootstrap Icons</a> are distributed under the MIT License.</p>
+  </main>
+</body>
+</html>

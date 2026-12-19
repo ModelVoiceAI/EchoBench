@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare five zero-shot voice cloning models on English, Mandarin, code-switching, and speaking rate. Listen to the same prompt and text across models.">
+  <title>EchoBench · Voice Cloning Leaderboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <a href="#overall" class="brand" aria-label="EchoBench leaderboard"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>EchoBench</a>
+      <nav aria-label="Main">
+        <a href="#leaderboard" class="selected">Leaderboard</a>
+        <a href="#listen">Listen</a>
+        <a href="#methodology">Methodology</a>
+      </nav>
+      <a class="github" href="https://github.com/ModelVoiceAI/EchoBench" aria-label="GitHub repository"><i class="ico" aria-hidden="true">&#xf3ed;</i><span>GitHub</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="leaderboard">
+      <div class="intro">
+        <div>
+          <h1>Voice Cloning Leaderboard</h1>
+          <p>Five zero-shot models tested on the same 5,300 prompts across seven tasks.</p>
+        </div>
+        <div class="edition">ModelVoiceAI <span>·</span> Dec 2026</div>
+      </div>
+      <div class="bar"><div class="tasks" id="tasks" aria-label="Evaluation task"></div></div>
+      <div id="results" aria-live="polite">
+        <p class="loading">Loading results…</p>
+      </div>
+      <noscript>This leaderboard uses JavaScript. <a href="data/leaderboard.csv">Download the scores</a> or <a href="data/subsets.csv">view task data</a>.</noscript>
+    </section>
+    <section id="listen">
+      <div class="section-title">
+        <h2>Compare voices</h2>
+        <div class="actions">
+          <label class="select"><select id="listen-task" aria-label="Listening task"></select></label>
+          <button id="copy" class="icon-btn" aria-label="Copy link to this sample" title="Copy sample link"><i class="ico" aria-hidden="true">&#xf470;</i></button>
+        </div>
+      </div>
+      <div id="samples"></div>
+      <p id="notice" role="status"></p>
+    </section>
+    <section id="methodology">
+      <div class="section-title"><h2>Methodology</h2><a class="quiet" href="data/scores.json" download><i class="ico" aria-hidden="true">&#xf30a;</i> Scores JSON</a></div>
+      <p>Each model synthesized 5,300 clips from a reference voice and a target text. Automated metrics cover all 26,500 outputs. We selected 20 examples for listening, from everyday speech to difficult passages.</p>
+      <div class="method-grid">
+        <article><h3><i class="dot text"></i>Text accuracy <small>70 pts</small></h3>
+          <p>We count substitutions, deletions and insertions across 175,145 reference units per model. Dividing by that total gives the error rate <em>E</em>. At 20% error, the model earns 35 points.</p>
+          <code>70 × 2<sup>−E / 0.20</sup></code>
+        </article>
+        <article><h3><i class="dot voice"></i>Voice similarity <small>20 pts</small></h3>
+          <p>WavLM-large extracts a speaker embedding from each recording. SIM is the mean cosine similarity between 5,300 pairs of reference and synthesized clips, weighted equally.</p>
+          <code>20 × max(0, SIM)</code>
+        </article>
+        <article><h3><i class="dot pace"></i>Pace matching <small>10 pts</small></h3>
+          <p>We measure Chinese characters per second after removing edge silence. A 1.25× or 0.8× rate ratio is one step of deviation, <em>d</em>. A perfect match scores 100 and a one-step miss scores 20.</p>
+          <code>0.10 × mean(100 / (1 + 4d²))</code>
+        </article>
+      </div>
+      <details><summary>How transcripts and speaking rates are measured</summary>
+        <p>Mandarin targets use Paraformer-zh and character error rate (CER). English targets use Whisper large-v3 in English transcription mode and word error rate (WER). For code-switching, Qwen3-ASR-1.7B runs with the language set to Chinese so that it is less likely to translate Mandarin passages. Mixed error rate (MER) counts Chinese characters and English words.</p>
+        <p>We normalize punctuation, case, abbreviations and number forms before scoring. ASR can mishear accents, names and classical Chinese. Errors can exceed 100% when the model repeats words. Listen to the original clips alongside the raw transcripts.</p>
+        <p>For the pace task, 100 Mandarin sentences each have three reference speeds. Silero VAD locates the first and last speech frames and keeps internal pauses. We use the known text for each recording to count characters. For each pair, d = |ln(output rate / reference rate)| / ln(1.25). All 300 pairs count equally.</p>
+        <p>Each overall score adds the three unrounded components. Columns are rounded separately. Task rankings use the selected metric within that task.</p>
+      </details>
+      <details><summary>Model versions and inference settings</summary><div id="versions"></div></details>
+      <details id="credits"><summary>Audio sources and usage</summary>
+        <p>Mandarin references come from <a href="https://www.openslr.org/93/">AISHELL-3</a> by Beijing Shell Shell Technology Co., Ltd. (<a href="licenses/Apache-2.0.txt">Apache 2.0</a>). English references come from <a href="https://www.openslr.org/60/">LibriTTS</a> by Heiga Zen et al. (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), via <a href="https://huggingface.co/datasets/sdialog/voices-libritts">SDialog</a>. Each sample lists its source recording ID.</p>
+        <p>References were trimmed and padded with 200 ms of silence on each side. Slow and fast reference clips use FFmpeg atempo. The five model tracks are AI-generated research examples. The source licenses cover the reference recordings. See the <a href="credits.html">full credits and model terms</a>.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div class="publisher">
+      <img src="logos/modelvoice.jpg" alt="" width="62" height="62" loading="lazy">
+      <div><a href="https://github.com/ModelVoiceAI"><strong>ModelVoiceAI</strong></a>
+        <p>Find <b lang="zh">模型之声</b> on WeChat</p></div>
+    </div>
+    <a href="credits.html">Credits</a><a href="data/samples.json" download>Sample manifest</a>
+  </footer>
+  <dialog id="model-dialog" aria-labelledby="model-title">
+    <button class="icon-btn close" aria-label="Close model details"><i class="ico" aria-hidden="true">&#xf659;</i></button>
+    <div id="model-content"></div>
+  </dialog>
+</body>
+</html>

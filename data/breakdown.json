@@ -1,0 +1,424 @@
+{
+  "zh_zh_hard": {
+    "classical": {
+      "VoxCPM2": {
+        "cases": 110,
+        "errors": 558,
+        "reference_units": 5295,
+        "rate": 0.10538243626062323
+      },
+      "Fun-CosyVoice3-0.5B-2512": {
+        "cases": 110,
+        "errors": 570,
+        "reference_units": 5295,
+        "rate": 0.10764872521246459
+      },
+      "IndexTTS2.5": {
+        "cases": 110,
+        "errors": 698,
+        "reference_units": 5295,
+        "rate": 0.13182247403210576
+      },
+      "Qwen3-TTS-12Hz-1.7B-Base": {
+        "cases": 110,
+        "errors": 494,
+        "reference_units": 5295,
+        "rate": 0.09329556185080265
+      },
+      "FireRedTTS3-Base": {
+        "cases": 110,
+        "errors": 507,
+        "reference_units": 5295,
+        "rate": 0.09575070821529745
+      }
+    },
+    "long_passage": {
+      "VoxCPM2": {
+        "cases": 150,
+        "errors": 319,
+        "reference_units": 23090,
+        "rate": 0.013815504547423127
+      },
+      "Fun-CosyVoice3-0.5B-2512": {
+        "cases": 150,
+        "errors": 368,
+        "reference_units": 23090,
+        "rate": 0.015937635339974016
+      },
+      "IndexTTS2.5": {
+        "cases": 150,
+        "errors": 859,
+        "reference_units": 23090,
+        "rate": 0.0372022520571676
+      },
+      "Qwen3-TTS-12Hz-1.7B-Base": {
+        "cases": 150,
+        "errors": 294,
+        "reference_units": 23090,
+        "rate": 0.012732784755305327
+      },
+      "FireRedTTS3-Base": {
+        "cases": 150,
+        "errors": 368,
+        "reference_units": 23090,
+        "rate": 0.015937635339974016
+      }
+    },
+    "repetition": {
+      "VoxCPM2": {
+        "cases": 130,
+        "errors": 129,
+        "reference_units": 7826,
+        "rate": 0.016483516483516484
+      },
+      "Fun-CosyVoice3-0.5B-2512": {
+        "cases": 130,
+        "errors": 136,
+        "reference_units": 7826,
+        "rate": 0.01737797086634296
+      },
+      "IndexTTS2.5": {
+        "cases": 130,
+        "errors": 163,
+        "reference_units": 7826,
+        "rate": 0.020828009200102224
+      },
+      "Qwen3-TTS-12Hz-1.7B-Base": {
+        "cases": 130,
+        "errors": 123,
+        "reference_units": 7826,
+        "rate": 0.015716841298236646
+      },
+      "FireRedTTS3-Base": {
+        "cases": 130,
+        "errors": 122,
+        "reference_units": 7826,
+        "rate": 0.015589062100690007
+      }
+    },
+    "tongue_twister": {
+      "VoxCPM2": {
+        "cases": 110,
+        "errors": 185,
+        "reference_units": 5800,
+        "rate": 0.03189655172413793
+      },
+      "Fun-CosyVoice3-0.5B-2512": {
+        "cases": 110,
+        "errors": 193,
+        "reference_units": 5800,
+        "rate": 0.03327586206896552
+      },
+      "IndexTTS2.5": {
+        "cases": 110,
+        "errors": 237,
+        "reference_units": 5800,
+        "rate": 0.040862068965517244
+      },
+      "Qwen3-TTS-12Hz-1.7B-Base": {
+        "cases": 110,
+        "errors": 171,
+        "reference_units": 5800,
+        "rate": 0.029482758620689654
+      },
+      "FireRedTTS3-Base": {
+        "cases": 110,
+        "errors": 162,
+        "reference_units": 5800,
+        "rate": 0.02793103448275862
+      }
+    }
+  },
+  "zh_mix": {
+    "acronym": {
+      "VoxCPM2": {
+        "cases": 90,
+        "errors": 11,
+        "reference_units": 1990,
+        "rate": 0.005527638190954774
+      },
+      "Fun-CosyVoice3-0.5B-2512": {
+        "cases": 90,
+        "errors": 14,
+        "reference_units": 1990,
+        "rate": 0.007035175879396985
+      },
+      "IndexTTS2.5": {
+        "cases": 90,
+        "errors": 19,
+        "reference_units": 1990,
+        "rate": 0.009547738693467337
+      },
+      "Qwen3-TTS-12Hz-1.7B-Base": {
+        "cases": 90,
+        "errors": 25,
+        "reference_units": 1990,
+        "rate": 0.01256281407035176
+      },
+      "FireRedTTS3-Base": {
+        "cases": 90,
+        "errors": 9,
+        "reference_units": 1990,
+        "rate": 0.004522613065326633
+      }
+    },
+    "casual": {
+      "VoxCPM2": {
+        "cases": 90,
+        "errors": 22,
+        "reference_units": 1675,
+        "rate": 0.013134328358208954
+      },
+      "Fun-CosyVoice3-0.5B-2512": {
+        "cases": 90,
+        "errors": 41,
+        "reference_units": 1675,
+        "rate": 0.02447761194029851
+      },
+      "IndexTTS2.5": {
+        "cases": 90,
+        "errors": 47,
+        "reference_units": 1675,
+        "rate": 0.028059701492537312
+      },
+      "Qwen3-TTS-12Hz-1.7B-Base": {
+        "cases": 90,
+        "errors": 21,
+        "reference_units": 1675,
+        "rate": 0.01253731343283582
+      },
+      "FireRedTTS3-Base": {
+        "cases": 90,
+        "errors": 26,
+        "reference_units": 1675,
+        "rate": 0.015522388059701492
+      }
+    },
+    "domain_term": {
+      "VoxCPM2": {
+        "cases": 60,
+        "errors": 15,
+        "reference_units": 1177,
+        "rate": 0.012744265080713678
+      },
+      "Fun-CosyVoice3-0.5B-2512": {
+        "cases": 60,
+        "errors": 24,
+        "reference_units": 1177,
+        "rate": 0.020390824129141887
+      },
+      "IndexTTS2.5": {
+        "cases": 60,
+        "errors": 35,
+        "reference_units": 1177,
+        "rate": 0.029736618521665252
+      },
+      "Qwen3-TTS-12Hz-1.7B-Base": {
+        "cases": 60,
+        "errors": 4,
+        "reference_units": 1177,
+        "rate": 0.0033984706881903144
+      },
+      "FireRedTTS3-Base": {
+        "cases": 60,
+        "errors": 22,
+        "reference_units": 1177,
+        "rate": 0.018691588785046728
+      }
+    },
+    "inter_sentential": {
+      "VoxCPM2": {
+        "cases": 70,
+        "errors": 14,
+        "reference_units": 873,
+        "rate": 0.016036655211912942
+      },
+      "Fun-CosyVoice3-0.5B-2512": {
+        "cases": 70,
+        "errors": 32,
+        "reference_units": 873,
+        "rate": 0.03665521191294387
+      },
+      "IndexTTS2.5": {
+        "cases": 70,
+        "errors": 31,
+        "reference_units": 873,
+        "rate": 0.035509736540664374
+      },
+      "Qwen3-TTS-12Hz-1.7B-Base": {
+        "cases": 70,
+        "errors": 19,
+        "reference_units": 873,
+        "rate": 0.021764032073310423
+      },
+      "FireRedTTS3-Base": {
+        "cases": 70,
+        "errors": 40,
+        "reference_units": 873,
+        "rate": 0.045819014891179836
+      }
+    },
+    "named_entity": {
+      "VoxCPM2": {
+        "cases": 80,
+        "errors": 49,
+        "reference_units": 1531,
+        "rate": 0.03200522534291313
+      },
+      "Fun-CosyVoice3-0.5B-2512": {
+        "cases": 80,
+        "errors": 57,
+        "reference_units": 1531,
+        "rate": 0.037230568256041804
+      },
+      "IndexTTS2.5": {
+        "cases": 80,
+        "errors": 59,
+        "reference_units": 1531,
+        "rate": 0.038536903984323974
+      },
+      "Qwen3-TTS-12Hz-1.7B-Base": {
+        "cases": 80,
+        "errors": 26,
+        "reference_units": 1531,
+        "rate": 0.016982364467668192
+      },
+      "FireRedTTS3-Base": {
+        "cases": 80,
+        "errors": 48,
+        "reference_units": 1531,
+        "rate": 0.031352057478772045
+      }
+    },
+    "tech": {
+      "VoxCPM2": {
+        "cases": 110,
+        "errors": 34,
+        "reference_units": 2302,
+        "rate": 0.014769765421372719
+      },
+      "Fun-CosyVoice3-0.5B-2512": {
+        "cases": 110,
+        "errors": 50,
+        "reference_units": 2302,
+        "rate": 0.021720243266724587
+      },
+      "IndexTTS2.5": {
+        "cases": 110,
+        "errors": 38,
+        "reference_units": 2302,
+        "rate": 0.016507384882710686
+      },
+      "Qwen3-TTS-12Hz-1.7B-Base": {
+        "cases": 110,
+        "errors": 26,
+        "reference_units": 2302,
+        "rate": 0.011294526498696786
+      },
+      "FireRedTTS3-Base": {
+        "cases": 110,
+        "errors": 32,
+        "reference_units": 2302,
+        "rate": 0.013900955690703735
+      }
+    }
+  },
+  "zh_prosody": {
+    "s080": {
+      "VoxCPM2": {
+        "cases": 100,
+        "score": 67.36457872396517,
+        "prompt_rate": 3.576662515300061,
+        "output_rate": 3.8645769839109927
+      },
+      "Fun-CosyVoice3-0.5B-2512": {
+        "cases": 100,
+        "score": 66.93098998490794,
+        "prompt_rate": 3.576662515300061,
+        "output_rate": 3.81042114369029
+      },
+      "IndexTTS2.5": {
+        "cases": 100,
+        "score": 42.527502983068764,
+        "prompt_rate": 3.576662515300061,
+        "output_rate": 4.159311293171587
+      },
+      "Qwen3-TTS-12Hz-1.7B-Base": {
+        "cases": 100,
+        "score": 38.91792661515809,
+        "prompt_rate": 3.576662515300061,
+        "output_rate": 4.267767642545923
+      },
+      "FireRedTTS3-Base": {
+        "cases": 100,
+        "score": 47.73743804130313,
+        "prompt_rate": 3.576662515300061,
+        "output_rate": 4.0974483896188785
+      }
+    },
+    "s100": {
+      "VoxCPM2": {
+        "cases": 100,
+        "score": 66.99177079312625,
+        "prompt_rate": 4.44943777313112,
+        "output_rate": 4.785957312013079
+      },
+      "Fun-CosyVoice3-0.5B-2512": {
+        "cases": 100,
+        "score": 67.46738374025055,
+        "prompt_rate": 4.44943777313112,
+        "output_rate": 4.6616724901521
+      },
+      "IndexTTS2.5": {
+        "cases": 100,
+        "score": 66.00583227463976,
+        "prompt_rate": 4.44943777313112,
+        "output_rate": 4.774258911631804
+      },
+      "Qwen3-TTS-12Hz-1.7B-Base": {
+        "cases": 100,
+        "score": 51.15796932022063,
+        "prompt_rate": 4.44943777313112,
+        "output_rate": 5.055748394528139
+      },
+      "FireRedTTS3-Base": {
+        "cases": 100,
+        "score": 55.923835489557185,
+        "prompt_rate": 4.44943777313112,
+        "output_rate": 4.97300016589371
+      }
+    },
+    "s125": {
+      "VoxCPM2": {
+        "cases": 100,
+        "score": 75.20881135452755,
+        "prompt_rate": 5.534624720462342,
+        "output_rate": 5.852911044478898
+      },
+      "Fun-CosyVoice3-0.5B-2512": {
+        "cases": 100,
+        "score": 74.0144029043216,
+        "prompt_rate": 5.534624720462342,
+        "output_rate": 5.637694116997562
+      },
+      "IndexTTS2.5": {
+        "cases": 100,
+        "score": 77.62977602737115,
+        "prompt_rate": 5.534624720462342,
+        "output_rate": 5.510022830380574
+      },
+      "Qwen3-TTS-12Hz-1.7B-Base": {
+        "cases": 100,
+        "score": 64.00844486989142,
+        "prompt_rate": 5.534624720462342,
+        "output_rate": 5.944560251602765
+      },
+      "FireRedTTS3-Base": {
+        "cases": 100,
+        "score": 64.54564516318291,
+        "prompt_rate": 5.534624720462342,
+        "output_rate": 6.023920931651381
+      }
+    }
+  }
+}
