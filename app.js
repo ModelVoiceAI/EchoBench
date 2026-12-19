@@ -272,10 +272,16 @@ function bindTrack(track) {
   });
 }
 
+const referenceLicenses = {
+  "Apache-2.0": {name: "Apache 2.0", href: "licenses/Apache-2.0.txt"},
+  "CC-BY-4.0": {name: "CC BY 4.0", href: "https://creativecommons.org/licenses/by/4.0/"}
+};
+
 function renderSamples() {
   if (activeTrack) activeTrack.pause();
   activeTrack = null;
   const key = current.subset;
+  const license = referenceLicenses[current.sourceLicense];
   const translation = translations[groupId(current)];
   const list = samples.filter(row => row.subset === key);
   const groups = [...new Set(list.map(groupId))];
@@ -292,7 +298,9 @@ function renderSamples() {
     <div id="tracks" class="${transcripts ? "expanded" : ""}">
       ${player("prompt", current.prompt)}${ids.map(id => player(id, current.outputs[id])).join("")}
     </div>
-    <div class="source"><span>${current.id}</span><span>Reference · ${current.source} · ${current.sourceId}</span><a href="credits.html">Credits &amp; licenses</a></div>`;
+    <div class="source"><span>${current.id}</span>
+      <span>Reference · <a href="${current.sourceUrl}">${current.source}</a> · ${current.sourceId} · <a href="${license.href}">${license.name}</a></span>
+      <a href="credits.html">Credits &amp; licenses</a></div>`;
   document.querySelectorAll(".track").forEach(bindTrack);
   $("#transcripts").onclick = () => {
     transcripts = !transcripts;
