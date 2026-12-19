@@ -91,7 +91,6 @@ let task = "overall";
 let current, sortKey, ascending;
 let raw = false;
 let activeTrack = null;
-let transcripts = false;
 
 function columns() {
   const total = {key: "total_score", label: "EchoBench score", max: 100};
@@ -238,7 +237,7 @@ function player(id, clip) {
   const detail = clip.rate ? `${clip.rate.toFixed(2)} char/s` : isPrompt ? current.source : `${percent(clip.errors / clip.units)} ${tasks[current.subset].metric}`;
   const caption = isPrompt
     ? `<p class="reference-text" id="reference-text"><small>Reference text</small> <span lang="${current.subset.slice(0, 2)}">${escapeText(current.promptText)}</span></p>`
-    : `<p class="transcript" lang="${current.subset.endsWith("_en") ? "en" : "zh"}">${escapeText(clip.asr)} <small>${clip.errors} / ${clip.units} ${tasks[current.subset].metric} edits</small></p>`;
+    : "";
   return `<div class="track ${isPrompt ? "reference" : ""}" data-track="${id}">
     <div class="track-label">${isPrompt ? icon("f57c") : logo(id)}<strong>${name}</strong></div>
     <button class="play" data-name="${name}" aria-label="Play ${name}"${isPrompt ? ' aria-describedby="reference-text"' : ""}>${playbackIcon()}</button>
@@ -312,21 +311,15 @@ function renderSamples() {
   $("#notice").textContent = "";
   $("#samples").innerHTML = `<div class="choices"><div class="examples" role="group" aria-label="Listening tests">${groupButtons}</div>
     ${speed ? `<div class="switch" role="group" aria-label="Reference speed">${speedButtons}</div>` : ""}</div>
-    <div class="script"><div><small>Target text</small><p lang="${key.endsWith('_en') ? "en" : "zh"}">${escapeText(current.target)}</p>
+    <div class="script"><small>Target text</small><p lang="${key.endsWith('_en') ? "en" : "zh"}">${escapeText(current.target)}</p>
     ${translation ? `<p class="translation" aria-label="English translation">${escapeText(translation)}</p>` : ""}</div>
-    <button id="transcripts" aria-pressed="${transcripts}">${icon("f228")} Model transcripts</button></div>
-    <div id="tracks" class="${transcripts ? "expanded" : ""}">
+    <div id="tracks">
       ${player("prompt", current.prompt)}${ids.map(id => player(id, current.outputs[id])).join("")}
     </div>
     <div class="source"><span>${current.id}</span>
       <span>Reference · <a href="${current.sourceUrl}">${current.source}</a> · ${current.sourceId} · <a href="${license.href}">${license.name}</a></span>
       <a href="credits.html">Credits &amp; licenses</a></div>`;
   document.querySelectorAll(".track").forEach(bindTrack);
-  $("#transcripts").onclick = () => {
-    transcripts = !transcripts;
-    $("#transcripts").setAttribute("aria-pressed", transcripts);
-    $("#tracks").classList.toggle("expanded", transcripts);
-  };
 }
 
 function setTask(key, sample) {
