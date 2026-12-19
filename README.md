@@ -36,7 +36,7 @@ The last row measures transcription accuracy on the pace task. CosyVoice3 had th
 
 ## Listen side by side
 
-Each of the **20 handpicked examples** has **six tracks**. Play the reference first, then compare how the five models read the same target text. The player shows the raw automatic transcripts alongside the audio.
+Each of the **20 handpicked examples** starts with the exact **reference recording** used for that test, followed by the five models reading the same target text. Select **Transcripts** to see the reference text and the five automatic transcripts. Each example links to the reference corpus and its license.
 
 - **Cross-language cloning.** With an English reference and a Mandarin target, FireRedTTS3 had both the highest SIM (0.7154) and the highest character error rate (21.844%). Listen for how each model carries the speaker’s accent into Mandarin. [Compare five readings](https://modelvoiceai.github.io/EchoBench/#listen/en_zh_000526)
 - **Code-switching.** Listen for the English word “sampling” in the middle of a Mandarin sentence. [Play the example](https://modelvoiceai.github.io/EchoBench/#listen/zh_mix_000396)
@@ -66,7 +66,7 @@ We normalize punctuation, case, abbreviations and numbers in both the target and
 | [subsets.csv](docs/data/subsets.csv) | All 35 model–task pairs, with error counts, denominators and SIM |
 | [scores.json](docs/data/scores.json) | Full-precision results and ranks |
 | [breakdown.json](docs/data/breakdown.json) | Four Mandarin challenge categories, six code-switching categories and three speed settings |
-| [samples.json](docs/data/samples.json) | Source IDs, text, audio paths, SHA-256 hashes, durations and model transcripts for all 20 examples |
+| [samples.json](docs/data/samples.json) | Reference recording IDs, corpus links, reference licenses, text, audio paths, SHA-256 hashes, durations and model transcripts for all 20 examples |
 
 Error rates and accuracy are stored as fractions. For example, `0.015` means 1.5%.
 
