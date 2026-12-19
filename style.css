@@ -168,13 +168,16 @@ details{border-top:1px solid var(--line)}
 details:last-child{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;padding:17px 0;font-weight:560}
 details p{margin:0 0 17px;max-width:92ch;overflow-wrap:anywhere}
-footer.wrap{gap:22px;padding:28px 0 44px;font-size:.86rem;flex-wrap:wrap}
+footer.wrap{gap:22px;padding:24px 0 36px;font-size:.86rem;flex-wrap:wrap}
 footer strong{font-size:1.1rem;letter-spacing:-.04em}
 footer a{color:var(--muted);text-decoration:none}
 .publisher{display:flex;align-items:center;gap:12px;margin-right:auto}
-.publisher a{color:var(--ink)}
-.publisher p{color:var(--muted);font-size:.87rem}
+.publisher strong,.wechat strong{color:var(--ink)}
+.footer-links{display:flex;gap:16px;margin-top:4px}
 .publisher img{border-radius:50%}
+.wechat{display:flex;align-items:center;gap:14px;text-align:right;color:var(--muted)}
+.wechat strong{letter-spacing:.05em}
+.wechat img{display:block}
 dialog{padding:30px;border:1px solid var(--line);border-radius:14px;width:min(550px,95%);color:var(--ink)}
 dialog::backdrop{background:#10142166}
 .close{position:absolute;right:18px;top:18px}
@@ -278,8 +281,9 @@ dialog td{font-size:.88rem}
  .source{gap:6px 16px;overflow-wrap:anywhere}
  .source a{margin:0}
  .method-grid{margin-top:22px}
- footer.wrap{gap:14px}
- footer a:nth-child(3){margin:0}
+ footer.wrap{gap:18px}
+ .wechat{text-align:left;flex-direction:row-reverse;justify-content:flex-end}
+ .footer-links{gap:12px}
  dialog{padding:17px}
  dialog td,dialog th{white-space:normal;padding:7px 4px;font-size:.8rem}
 }
