@@ -36,7 +36,7 @@ The last row measures transcription accuracy on the pace task. CosyVoice3 had th
 
 ## Listen side by side
 
-Choose **Test 1** through **Test 5** in any of the seven tasks. **Reference text** below the first waveform shows what the original speaker said. **Target text** shows what we asked all five models to read. Select **Model transcripts** to see the automatic transcription of each model’s output. The pace tests let you switch between 0.8×, 1.0× and 1.25×. Each test links to the reference corpus and its license.
+Choose **Test 1** through **Test 5** in any of the seven tasks. **Reference text** below the first waveform shows what the original speaker said. **Target text** shows what we asked all five models to read. The pace tests let you switch between 0.8×, 1.0× and 1.25×. Each test links to the reference corpus and its license.
 
 - **Cross-language cloning.** With an English reference and a Mandarin target, FireRedTTS3 had both the highest voice similarity (0.7154) and the highest character error rate (21.844%). Listen for how each model carries the speaker’s accent into Mandarin. [Compare five readings](https://modelvoiceai.github.io/EchoBench/#listen/en_zh_000526)
 - **Code-switching.** Listen for the English word “sampling” in the middle of a Mandarin sentence. [Play the example](https://modelvoiceai.github.io/EchoBench/#listen/zh_mix_000396)

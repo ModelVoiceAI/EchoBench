@@ -9,9 +9,9 @@
   <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <script defer src="app.js?v=5"></script>
+  <script defer src="app.js?v=6"></script>
 </head>
 <body>
   <header>
@@ -71,7 +71,7 @@
       </div>
       <details><summary>How transcripts and speaking rates are measured</summary>
         <p>Mandarin targets use Paraformer-zh and character error rate (CER). English targets use Whisper large-v3 in English transcription mode and word error rate (WER). For code-switching, Qwen3-ASR-1.7B runs with the language set to Chinese so that it is less likely to translate Mandarin passages. Mixed error rate (MER) counts Chinese characters and English words.</p>
-        <p>We normalize punctuation, case, abbreviations and number forms before scoring. ASR can mishear accents, names and classical Chinese. Errors can exceed 100% when the model repeats words. Listen to the original clips alongside the raw transcripts.</p>
+        <p>We normalize punctuation, case, abbreviations and number forms before scoring. ASR can mishear accents, names and classical Chinese. Errors can exceed 100% when the model repeats words. The <a href="data/samples.json">sample manifest</a> includes the raw transcripts.</p>
         <p>For the pace task, 100 Mandarin sentences each have three reference speeds. Silero VAD locates the first and last speech frames and keeps internal pauses. We use the known text for each recording to count characters. For each pair, d = |ln(output rate / reference rate)| / ln(1.25). All 300 pairs count equally.</p>
         <p>Each overall score adds the three unrounded components. Columns are rounded separately. Task rankings use the selected metric within that task.</p>
       </details>
